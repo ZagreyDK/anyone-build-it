@@ -1,0 +1,89 @@
+/* Два бесплатных участка до дальнего центра */
+.dirFilter:has([data-filter-city=relay]:not([hidden])){grid-template-columns:.82fr 1fr 1.24fr .9fr 1fr}
+.dirFilter [data-filter-city=relay]{color:#8ae5ce;border-color:#487e782e}
+#modalBody #relayOffer{font-weight:600;background:#164040;color:#90f3d9;border-color:#65d5bf77}
+#linkPlan .planResult:not(:has(*)){color:#f3c793;font-size:14px;line-height:1.4}
+#options:has(#relayView){--accent:#78e8ce;width:min(516px,95vw);padding:17px 20px;max-height:96dvh}
+#options:has(#relayView) #modalName{font-size:20px}
+#options:has(#relayView) #modalBody{margin-top:11px}
+#relayView{display:grid;min-width:0;gap:12px;color:#cddfed;font:14px/1.35 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#relayView>*{min-width:0}
+#relayView :is(button,select):focus-visible,#relayOffer:focus-visible{outline:2px solid #cff9ff;outline-offset:-3px}
+.relayGeo{background:#061421;border:1px solid #85c7f53b;border-radius:10px;overflow:hidden}
+#relayMap{display:block;width:100%;height:auto}
+.relayStops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:baseline;text-align:center;padding:9px 0;background:#0a1a2b;border-top:1px solid #82c8f322}
+.relayStops span{padding:0 4px;display:grid;gap:2px;color:#91caff;overflow-wrap:anywhere}
+.relayStops span+span{border-left:1px solid #a2bddd38;color:#62e9c2}
+.relayStops span:last-child{color:#ffc573}
+.relayStops b{font-size:14px;font-weight:600}
+.relayStops b:before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;border-radius:50%;background:currentColor}
+.relayStops span:nth-child(2) b:before{border-radius:0;transform:rotate(45deg)}
+.relayStops span:last-child b:before{box-shadow:0 0 0 2px #0a1a2b,0 0 0 3px currentColor}
+#relayView .relayStops small{color:#9dbbd2;font-size:12px}
+.relayControl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;color:#b8cfe1}
+.relayControl b{line-height:38px;text-align:right;font-size:14px;font-weight:600;color:#87f0cd}
+#relayVia{width:100%;height:38px;color:#a4f6e0;font:inherit;background:#0b2430;border:1px solid #508b8a;border-radius:7px;cursor:pointer;padding:0 8px}
+#relayView table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;text-align:center}
+#relayView th{font-weight:400;color:#b0c7d9}
+#relayView :is(th,td){padding:4px 0}
+#relayView th:first-child{text-align:left;width:37%}
+#relayView thead th:first-child{color:#8deacf;font-weight:600}
+#relayView tr{border-bottom:1px solid #a2bddd21}
+#relayView tr>:nth-child(3){color:#90f4d4;background:#72f4d00d}
+#relayView tr>:nth-child(4){color:#ffd69c;background:#ffd3910c}
+#relayView tr td.relayLoss{color:#ffac9f;background:#ff675b10}
+#relayView[data-step="1"] tr>:nth-child(3),#relayView[data-step="2"] tr>:nth-child(4){font-weight:600}
+.relayBottom{display:grid;align-content:start;gap:8px}
+#relayNote,#relayWarning{font-size:13px;line-height:1.4;color:#b8cfe1}
+#relayWarning{color:#ffc88f}
+#relayAccept{min-height:42px;font-size:16px}
+.relayNav{display:flex;gap:7px}
+.relayNav button{flex:1;padding:7px}
+@media (max-width:455px),(max-height:700px){
+ .dirFilter:has([data-filter-city=relay]:not([hidden])) button{display:grid;align-content:center;justify-items:center;line-height:1.15;gap:2px;min-height:36px}
+ #options:has(#relayView){padding:11px 12px}
+ #options:has(#relayView) #modalBody{margin-top:7px}
+ #options:has(#relayView) #modalName{font-size:17px}
+ #relayView{gap:9px;font-size:13px}
+ #relayView table{font-size:13px}
+ #relayView :is(th,td){padding:3px 0}
+ .relayStops{padding:6px 0}
+ .relayStops b{font-size:12px}
+ #relayView .relayStops small{font-size:11px}
+ .relayControl{gap:5px}
+ .relayControl b{font-size:13px;line-height:34px}
+ #relayVia{height:34px;padding:0 3px}
+ #relayNote,#relayWarning{font-size:12px}
+ .relayBottom{gap:6px}
+ #relayAccept{font-size:14px;min-height:38px}
+ .relayNav button{font-size:13px;padding:6px}
+}
+@media (max-width:365px),(max-height:605px){
+ #relayView{gap:7px;font-size:12px}
+ .relayStops b{font-size:11px}
+ .relayStops b:before{margin-right:4px;width:5px;height:5px}
+ #relayView table{font-size:12px}
+ .relayControl label{font-size:0}
+ .relayControl label:before{content:'Через';font-size:12px}
+ #relayView[data-step="2"] label:before{content:'В сети'}
+}
+@media (max-height:490px) and (min-width:550px){
+ #options:has(#relayView){width:min(96vw,790px)}
+ #relayView{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;align-items:start;gap:8px 12px}
+ .relayControl{grid-column:1;grid-row:3}
+ .relayGeo{grid-column:1;grid-row:1/3}
+ #relayNumbers{grid-column:2;grid-row:1}
+ .relayBottom{grid-column:2;grid-row:2/4}
+ #relayView table{line-height:1.22}
+ #relayView th:first-child{width:40%}
+ #relayView :is(th,td){padding:3px 0}
+ #relayView button{min-height:32px;padding:5px;font-size:12px}
+ .relayStops b:before{display:none}
+}
+@media (max-height:490px) and (min-width:550px) and (max-width:660px){
+ .dirFilter:has([data-filter-city=relay]:not([hidden])) button{font-size:11px;padding:0 1px}
+ .relayStops b{font-size:10px}
+ #relayView table{font-size:11px}
+ .relayControl b,#relayVia{font-size:11px}
+ #relayNote,#relayWarning{font-size:11px;line-height:1.2}
+}

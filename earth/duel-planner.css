@@ -1,0 +1,243 @@
+/* Выбор первой цели и цены двух поглощений. */
+.finalTitle{display:flex;align-items:center;gap:4px 8px;justify-content:space-between;flex-wrap:wrap}
+#firstDuel{color:#8ce4c7;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+#duelPlans{display:flex;gap:6px;align-items:center;justify-content:center;line-height:1.15;min-height:33px;padding:4px 9px;
+ border:1px solid #82c6ee5c;background:#64b7e91a;border-radius:6px;color:#b5e3ff;font-weight:600;font-size:13px}
+#duelPlans span{font-size:20px;line-height:1}
+#compareDuels{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:3px;padding:7px 10px;
+ background:#4886aa21;border:1px solid #80d5f643;border-radius:6px;font-size:14px;text-align:left;line-height:1.35}
+#compareDuels:enabled:hover,#duelPlans:enabled:hover{border-color:#80ceffb0;background:#78bcec29}
+#compareDuels span:last-child{font-size:13px;color:#99d5ff;white-space:nowrap}
+#compareDuels b{color:var(--us)}
+#compareDuels small{display:block}
+#options:has(#duelPlanner){width:min(585px,96vw);padding:clamp(12px,2.4vw,22px);max-height:96dvh;scrollbar-width:thin}
+#options:has(#duelPlanner) #modalBody{grid-template-columns:minmax(0,1fr)}
+#duelPlanner{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font-size:14px;line-height:1.3;
+ --accent:var(--us);--first:#ff9c83;--second:#e9c078;font-variant-numeric:tabular-nums}
+#duelPlanner button:focus-visible,#compareDuels:focus-visible{outline:2px solid #d5f2ff;outline-offset:1px}
+#duelPlanner b{font-weight:600}
+#duelPlanner p{font-size:13px;line-height:1.3;color:#afc4db;margin:0}
+.planTargets,.planGame,.planStep{display:grid;gap:7px;min-width:0}
+.planCaption{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap;justify-content:space-between}
+.planCaption b{font-size:15px}
+.planCaption span{color:#abc3d8;font-size:13px}
+.planFoes,.planStakes{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+.planFoes button,.planStakes button{
+ display:grid;place-items:center;grid-template-rows:1fr auto;gap:2px;min-width:0;
+ background:#6b95be0c;border:1px solid #8aabc049;border-radius:6px;padding:7px 2px;line-height:1.25;color:#bccfe0
+}
+.planFoes button{grid-template-rows:1fr auto auto;gap:3px;--accent:var(--opponent)}
+.planFoes button span{font-size:14px;color:var(--accent);font-weight:600}
+.planFoes button b{font-size:19px;color:white}
+.planFoes button[aria-pressed=true],.planFoes button:hover,.planStakes button[aria-pressed=true],.planStakes button:enabled:hover{
+ background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:var(--accent);color:var(--accent)
+}
+.planFoes button[aria-pressed=true] b{color:var(--accent)}
+#duelPlanner .planFoes small{font-size:12px;color:#cbdbed}
+.planGame{padding-top:10px;border-top:1px solid #96b6df30}
+.planPair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.planOpponent{display:flex;align-items:center;gap:7px}
+.planOpponent span{flex:none;padding:2px 6px;border-radius:4px;background:#4164875c;color:#ccdef4;font-size:12px}
+.planOpponent b{font-size:14px}
+.planStakes button{font-size:12px}
+.planStakes button b{font-size:16px}
+.planStakes button:disabled{opacity:.42;cursor:default}
+.planOutcome{display:grid;gap:9px;padding:12px 15px;border:1px solid #7bbbe235;border-radius:8px;
+ background:linear-gradient(112deg,#9bcbff0b,#7ed6d019)}
+.planAnswer,.planBreakdown,.planBreakdown span{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.planAnswer span{font-size:16px;font-weight:600}
+#duelPlanner #duelProduct{font-weight:400;font-size:14px;color:#c0d5e7;padding-left:6px}
+#duelTotal{line-height:1;color:#74efd2;font-size:26px}
+.outcomeMeter{display:flex;overflow:hidden;border-radius:3px;height:7px}
+.outcomeMeter i{background:var(--first);transition:width .18s ease-out}
+.outcomeMeter i+i{background:var(--second);border-left:2px solid #0f2335}
+.outcomeMeter i+i+i{background:#74efd2}
+.planBreakdown{font-size:13px;color:#d0dbe7}
+.planBreakdown span{gap:4px}
+#lossFirst{color:var(--first)}
+#lossSecond{color:var(--second)}
+.planAlternatives{display:grid;gap:6px}
+.planAttempts{display:grid;grid-template-columns:1fr auto auto;gap:5px 16px}
+.planAttempts>:nth-child(3n),.planAttempts>:nth-child(3n-1){text-align:right}
+.planAttempts>:nth-child(-n+3){font-size:13px;font-weight:600;color:#afc4db}
+.planAttempts b:nth-child(3n-1){color:#94edcf}
+.planAttempts b:nth-child(3n){color:var(--first)}
+.planFooter{display:flex;flex-direction:row-reverse;gap:8px}
+#duelPlanner .planFooter button{font-size:15px;margin:0;padding:9px 14px;min-height:42px}
+#planSelect{flex:1}
+#duelPlanner #planBack{width:auto;min-width:24%}
+#duelPlanner #planNotice{margin-top:-6px;text-align:center}
+@media(max-height:786px),(max-width:530px){
+ #options:has(#duelPlanner){padding:12px 15px}
+ #options:has(#duelPlanner) #modalName{font-size:20px}
+ #options:has(#duelPlanner) #modalBody{margin-top:7px}
+ #duelPlanner{gap:10px}
+ .planOutcome{padding:10px 12px;gap:6px}
+ .planTargets,.planGame,.planStep{gap:5px}
+ .planGame{padding-top:6px}
+ .planFoes button,.planStakes button{padding-block:5px}
+}
+@media(max-width:495px){
+ #options:has(#duelPlanner){padding:11px 12px}
+ #duelPlanner{font-size:13px}
+ .planFoes,.planStakes{gap:4px}
+ .planFoes button span{font-size:12px}
+ .planFoes button b{font-size:16px}
+ .planPair{grid-template-columns:1fr;gap:6px}
+ .planStep{grid-template-columns:33% 1fr;align-items:center}
+ .planOpponent{gap:4px}
+ .planOpponent span{padding:1px 4px}
+ .planOpponent b{font-size:12px}
+ .planStakes button{font-size:11px}
+ .planStakes button b{font-size:14px}
+ .planCaption b,.planAnswer span{font-size:14px}
+ #duelPlanner p,.planCaption span,.planBreakdown,#duelPlanner #duelProduct,.planAttempts :nth-child(-n+3){font-size:12px}
+ #duelPlanner #duelProduct{display:block;padding:0}
+ .planAnswer{align-items:center}
+ .planOutcome{padding:7px 9px}
+ .planAttempts{gap:4px 10px}
+ #duelPlanner .planFooter button{padding:8px 9px;font-size:14px}
+ #compareDuels{padding:6px;gap:6px;font-size:13px}
+}
+@media(max-width:355px){
+ #options:has(#duelPlanner){padding:8px}
+ .planCaption span{font-size:11px}
+ .planFoes button span,.planOpponent b{font-size:11px}
+ .planAttempts{gap:3px 7px}
+ .planBreakdown{font-size:11px;gap:2px}
+ #duelPlanner{gap:8px}
+ #duelPlanner #planNotice{margin-top:-2px}
+ #modalBody #duelCommit{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #options:has(#duelPlanner){width:min(94vw,800px);padding:8px 12px}
+ #duelPlanner{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:7px 14px}
+ #duelPlanner .planGame{grid-column:1;grid-row:2 / span 2}
+ .planOutcome{grid-column:2;grid-row:1;align-content:center}
+ .planAlternatives{grid-column:2;grid-row:2}
+ .planFooter{grid-column:2;grid-row:3;align-self:end}
+ #duelPlanner #planNotice{grid-column:1/-1;margin:0}
+ .planPair,.planStep{gap:4px}
+ .planOpponent b,.planFoes button span{font-size:12px}
+ .planStakes button b,.planFoes button b{font-size:14px}
+ .planStakes button{font-size:11px;padding:4px 1px}
+ #duelPlanner p,.planAttempts,.planCaption span,.planBreakdown,#duelPlanner .planAttempts>span{font-size:12px}
+ #duelPlanner .planFooter button{font-size:13px;min-height:36px;padding:5px}
+}
+@media(orientation:portrait) and (max-height:635px){
+ #options:has(#duelPlanner){padding:6px 9px;max-height:98dvh;max-width:97vw}
+ #options:has(#duelPlanner) #modalName{font-size:18px}
+ #options:has(#duelPlanner) #modalBody{margin-top:3px}
+ #duelPlanner{gap:6px}
+ .planOutcome{padding:5px 8px;gap:4px}
+ .planTargets,.planGame,.planStep,.planAlternatives{gap:3px}
+ .planPair{gap:4px}
+ .planFoes button{padding-block:3px;gap:1px}
+ .planStakes button{padding-block:3px}
+ #duelPlanner .planFooter button{min-height:37px;padding-block:6px}
+ #duelPlanner #planNotice{margin:0}
+}
+@media(orientation:landscape) and (max-height:365px){
+ #options:has(#duelPlanner){padding:5px 10px;max-width:98vw;width:98vw;max-height:98dvh}
+ #options:has(#duelPlanner) #modalBody{margin-top:1px}
+ #options:has(#duelPlanner) #modalName{font-size:17px}
+ .planOutcome{gap:4px;padding:5px 8px}
+ .planCaption b,.planAnswer span{font-size:13px}
+ #duelPlanner #duelProduct{font-size:12px;padding:0}
+ #duelPlanner #duelTotal{font-size:18px}
+ .planAnswer{gap:3px}
+ #duelPlanner p,.planAttempts,.planCaption span,.planBreakdown,#duelPlanner .planAttempts>span{font-size:11px}
+ #duelPlanner{gap:5px 10px}
+ .planAttempts{gap:3px 8px}
+ .planTargets,.planGame,.planStep,.planAlternatives{gap:3px}
+ .planFoes button,.planStakes button{padding-block:3px;gap:1px}
+ .planGame{padding-top:2px}
+ .planStakes,.planFoes,.planOpponent{gap:3px}
+ .planOpponent b,.planFoes button span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.outcomeMeter i{transition:none}}
+.planModes{display:flex;padding:3px;border-radius:8px;background:#02091185;border:1px solid #7998b236}
+.planModes button{flex:1;min-height:34px;font-size:14px;border:1px solid transparent;color:#bfd0de;border-radius:6px}
+.planModes button[aria-pressed=true],.planModes button:enabled:hover{border-color:#72c1ee57;background:#1a3b54;color:#e3f6ff}
+#agreementStep{display:grid;gap:6px}
+#nextAgreement{display:flex;gap:4px 10px;justify-content:center;align-content:center;flex-wrap:wrap;align-items:center;
+ border-radius:6px;background:#8ddac712;color:#94ecd4;border:1px solid #92ead140;padding:7px;line-height:1.28}
+#duelPlanner #levelAgreement{font-size:13px;color:#c5eadf}
+#agreementPreview{display:grid;gap:9px;padding:12px;background:#0b1928;border:1px solid #9dc8f331;border-radius:8px}
+.agreementPath{font-size:14px;display:grid;grid-template-columns:1fr .85fr 1fr;gap:6px;align-items:center;border-top:1px solid #8a9eb82e;padding-top:7px}
+.agreementPath b{text-align:center}
+#duelPlanner .agreementPath small{text-align:right;font-size:13px;color:#93e5c4}
+#duelPlanner .agreementPath[data-available=false] small{color:#ffbb98}
+#dossier #join[data-planned=true]{border-color:#63d8b8b0;color:#9cf4d7;background:#54e0bb14}
+@media(max-width:495px){
+ #agreementStep{grid-template-columns:33% 1fr;align-items:center}
+ .planModes button{font-size:13px}
+ #agreementPreview{gap:7px;padding:8px}
+ .agreementPath{font-size:13px}
+ #duelPlanner .agreementPath small{font-size:12px}
+}
+@media(orientation:portrait) and (max-height:635px){
+ #duelPlanner:has(.planModes){gap:4px}
+ .planModes button{min-height:29px;font-size:12px}
+ #agreementPreview{gap:5px;padding:7px}
+ .agreementPath{padding-top:4px;font-size:12px}
+ #nextAgreement{padding:3px;gap:2px 6px}
+ #duelPlanner #levelAgreement{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .planModes{grid-column:1;grid-row:1;padding:2px}
+ .planModes button{min-height:27px;font-size:13px}
+ .planModes ~ .planTargets{grid-column:1;grid-row:2}
+ #duelPlanner .planModes ~ .planGame{grid-column:1;grid-row:3 / span 2}
+ #duelPlanner:has(.planModes) .planOutcome{grid-column:2;grid-row:1 / span 2}
+ #duelPlanner:has(.planModes) .planAlternatives{grid-row:3}
+ #duelPlanner:has(.planModes) .planFooter{grid-row:4}
+ #agreementPreview{grid-column:2;grid-row:1 / span 3;align-content:center;padding:6px;gap:5px}
+ .agreementPath{padding-top:4px;font-size:12px}
+ #duelPlanner .agreementPath small{font-size:11px}
+ #nextAgreement{padding:2px;font-size:12px;gap:2px}
+ #duelPlanner #levelAgreement{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:365px){
+ .planModes ~ #planNotice{display:none}
+ #duelPlanner:has(.planModes) .planTargets{gap:2px}
+ #duelPlanner:has(.planModes) .planCaption b{font-size:12px}
+}
+@media(max-height:650px){
+ #options:has(.duelView){max-height:97dvh;max-width:97vw;padding:9px 11px}
+ #options:has(.duelView) #modalName{font-size:18px}
+ #options:has(.duelView) #modalBody{margin-top:5px}
+ #modalBody .duelView{gap:6px;grid-template-columns:minmax(0,1fr)}
+ #modalBody .duelView p,#modalBody .duelView small,.duelView .duelMath{font-size:12px;line-height:1.24}
+ .duelView .accordBalance{padding:7px;gap:2px}
+ .duelView .accordSides,.duelView .duelBudget,.duelView .stake{font-size:12px}
+ .duelView .stake{padding:5px 1px;gap:1px}
+ .duelView .stake b,#modalBody .duelView .accordRatio strong{font-size:16px}
+ .duelView .duelNext{padding:5px 7px;gap:2px;font-size:13px}
+ .duelView .duelTrial{gap:4px}
+ #modalBody .duelView :is(.minor,#duelCommit){min-height:36px;font-size:13px;padding:7px 4px}
+ #compareDuels{font-size:13px;padding:5px 7px;gap:6px}
+ #compareDuels span:last-child{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:540px){
+ #options:has(.duelView){width:min(97vw,790px);padding:6px 10px}
+ #modalBody .duelView{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;grid-auto-flow:row dense;align-items:start}
+ .duelView :is(.accordBalance,.duelBudget,.duelStakes,.duelTrial){grid-column:1}
+ .duelView :is(.duelNext,.riskNotice,#duelCommit,#duelBack){grid-column:2}
+ .duelView .duelNext{grid-row:1/4;align-self:stretch;align-content:center}
+ .duelView .duelTrial{grid-row:4/7}
+ .duelView .riskNotice{align-self:center}
+ .duelView .duelBudget{gap:2px 6px}
+}
+@media(orientation:landscape) and (max-height:350px) and (min-width:540px){
+ #options:has(.duelView){padding:3px 9px;max-height:98dvh}
+ #options:has(.duelView) #modalBody{margin-top:1px}
+ #modalBody .duelView{row-gap:2px}
+ #modalBody .duelView :is(.minor,#duelCommit){min-height:33px;padding:5px 3px}
+ .duelView .accordBalance{padding:4px 6px}
+}
+@media(max-height:605px) and (orientation:portrait){
+ #options:has(.duelView){padding:6px 9px}
+ #modalBody .duelView{gap:4px}
+ #modalBody .duelView :is(.minor,#duelCommit){min-height:34px;padding-block:5px}
+}

@@ -1,0 +1,23 @@
+/* Публикации мира и журнал прошлых решений */
+#options:has(.wireStory),#options:has(.wireArchive){width:min(510px,94vw);padding:clamp(14px,4vw,25px)}
+.wireStory,.wireArchive{display:grid;min-width:0;gap:12px}
+.wireMeta,.wireBudget{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;font-size:13px;font-variant-numeric:tabular-nums;color:#abc2d7;border-block:1px solid #b1dbff26;padding:9px 0}
+.wireMeta b,#modalBody .wireArchive small{color:var(--ink)}
+#modalBody .wireStory h3{font:500 clamp(23px,5.3vw,30px)/1.12 Georgia,serif;color:#f4f6fb;letter-spacing:-.02em}
+#modalBody .wireStory p{margin:0;color:#d0dce8;line-height:1.55}
+.wireResult,.wireAnxiety{padding:10px 0;border-top:1px solid #b1dbff26;font-size:15px;line-height:1.5;color:#bdd7ef}
+.wireAnxiety .row{flex-wrap:wrap;gap:4px}
+.wireAnxiety strong{font-variant-numeric:tabular-nums;color:#f2b495}
+.wireScale{display:flex;height:5px;border-radius:4px;overflow:hidden;background:#d3dfff18;margin-top:8px}
+.wireScale i{background:#a2b3c2}.wireScale b{background:#f2b495}
+#modalBody .wireArchive button,#modalBody .pressOption{display:grid;gap:5px;text-align:left;min-width:0;line-height:1.3;letter-spacing:0;padding:12px 14px;border:1px solid #a1cfff38;border-radius:8px;background:#a5d5ff09;color:#eef6ff;font-size:15px}
+#modalBody .wireArchive button:is(:hover,:focus-visible),#modalBody .pressOption:enabled:is(:hover,:focus-visible){background:#a5d5ff16;border-color:var(--ink)}
+#modalBody .wireArchive button span,#modalBody .pressOption span{color:#c1d5e6;font-size:14px}
+#modalBody .pressOption:disabled{opacity:.55}
+#newsLog{margin:10px 0;width:100%;height:auto;white-space:normal}
+@media(max-height:710px),(max-width:430px){
+ #modalBody:has(.wireStory),.wireStory,.wireArchive{gap:8px}
+ #modalBody .wireStory p{font-size:14px;line-height:1.42}
+ .wireMeta,.wireBudget{padding:6px 0;font-size:12px}
+ #modalBody .pressOption{padding:9px 11px}
+}

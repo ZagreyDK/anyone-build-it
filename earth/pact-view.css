@@ -1,0 +1,64 @@
+#race .raceActions #pactOpen{flex:.7 1 77px;color:#90e3d1}
+#pactOpen svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round}
+#race .raceActions #pactOpen.livePact,#counterPact{color:#92f1d6;border-color:#72e2c073;background:#163b3e}
+#counterPact:hover,#race .raceActions #pactOpen:hover{background:#1b4e50}
+#race .competitor.withPartner em{color:#89ebd4}
+.contestView .cpLast{display:flex;gap:8px}
+.contestView .cpLast>button{flex:1;padding:8px 4px;min-height:39px}
+#options:has(#pactView){--accent:#82edcf;width:min(484px,95vw);padding:17px 19px;max-height:96dvh;scrollbar-width:thin}
+#options:has(#pactView) #modalName{font-size:20px}
+#modalBody:has(#pactView){margin-top:10px;grid-template-columns:minmax(0,1fr)}
+#pactView,.pactChoiceArea,.pactTerms{display:grid;min-width:0;gap:10px;align-content:start}
+#pactView{color:#c1d5e5;font:14px/1.36 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.pactChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pactChoices button{border:1px solid #28465a;background:#132435;border-radius:7px;line-height:1.35;padding:7px 1px;display:grid;justify-items:center;gap:1px;color:#c0d0e0;font-size:14px}
+.pactChoices button small{color:#a7c3d6;font-size:12px}
+.pactChoices button:is([aria-pressed=true],:hover){border-color:var(--identity);color:var(--identity);background:color-mix(in srgb,var(--identity) 10%,#102131)}
+.pactGraphic{background:linear-gradient(90deg,#192e4059,#17334e19,#192e4059);border-radius:8px;padding:4px 0 7px}
+#pactView .pactGraphic>svg{display:block;width:100%;height:auto;stroke:none;fill:none}
+.pactMe{color:var(--ours)}
+.pactThem{color:var(--theirs)}
+.pactRow{display:grid;grid-template-columns:38% 24% 38%;text-align:center;align-items:center;font-size:14px;min-height:23px}
+.pactRow:first-of-type{font-weight:600;margin-bottom:3px}
+.pactRow>span{font-size:13px;color:#a6bacf}
+.pactRow>div>span{color:#9db6c7}
+.pactTime{display:flex;justify-content:space-between;align-items:center;color:#95edd6}
+.pactTime span{font-family:Consolas,monospace}
+.pactMeter{height:3px;background:#1a3e48;border-radius:2px;overflow:hidden}
+.pactMeter i{display:block;height:100%;background:#7bebd3}
+.pactAlert,.pactReason{padding:7px 10px;border-left:2px solid currentColor;background:#6afbdc0a;color:#89edda}
+.pactReason{color:#ffcb98;background:#ffbc740e}
+#pactView .action{min-height:43px;padding:8px 4px;font-size:16px}
+#pactView .minor{min-height:38px;padding:6px}
+@media (prefers-reduced-motion:no-preference){
+ .pactFlow{animation:pactTransfer 2s linear infinite}
+}
+@keyframes pactTransfer{to{stroke-dashoffset:-198}}
+@media(max-width:480px),(max-height:655px){
+ #options:has(#pactView){padding:12px}
+ #options:has(#pactView) #modalName{font-size:18px}
+ #modalBody:has(#pactView){margin-top:6px}
+ #pactView,.pactChoiceArea,.pactTerms{gap:8px}
+ #pactView,.pactRow,.pactChoices button{font-size:13px}
+ .pactRow{grid-template-columns:40% 20% 40%}
+ .pactChoices{gap:4px}
+ #pactView .action{font-size:15px}
+}
+@media(max-width:365px),(max-height:590px){
+ #options:has(#pactView){padding:8px 10px}
+ #pactView,.pactChoiceArea,.pactTerms{gap:6px}
+ #pactView,.pactRow,.pactChoices button,.pactRow>span{font-size:12px;line-height:1.28}
+ .pactRow{min-height:20px}
+ .pactChoices button small{font-size:11px}
+ .pactChoices button,.pactAlert,.pactReason{padding-block:5px}
+ #pactView .action,#pactView .minor{min-height:36px;font-size:14px;padding-block:6px}
+}
+@media(max-height:500px) and (min-width:530px){
+ #options:has(#pactView){width:min(97vw,804px);padding:7px 10px}
+ #modalBody:has(#pactView){margin-top:4px}
+ #pactView{grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+ .pactChoices button{font-size:11px}
+ .pactTime{font-size:12px}
+ .pactTerms{gap:5px}
+ #pactView .minor,#pactView .action{min-height:33px;padding-block:4px}
+}

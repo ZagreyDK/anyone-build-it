@@ -1,0 +1,95 @@
+#branchPlan{display:flex;gap:12px;justify-content:space-between;align-items:center;text-align:left;border-color:#487478;color:#9be9d7;background:#14313399}
+#branchPlan span{font-size:13px;font-weight:600;white-space:nowrap;color:#c0f6eb}
+#options:has(.bypass){width:min(475px,96vw)}
+#modalBody .bypass{display:grid;gap:10px;font-size:14px;min-width:0;line-height:1.35;color:#c6d9e8;font-variant-numeric:tabular-nums}
+.bypass .bpRisk{display:grid;gap:6px;padding:12px;border:1px solid #305067;border-radius:8px;background:linear-gradient(115deg,#182637,#0d1d2b)}
+.bpRisk b{color:#eef8ff}
+.bpNumbers{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.bpNumbers b{font-size:18px}
+.bpNumbers s{text-decoration:none;color:#ffa18a}
+.bpNumbers span{color:#81e7cd;font-size:14px;font-weight:600}
+.bpMeter{background:#63d7bd;height:5px;border-radius:4px;overflow:hidden}
+.bpMeter i{display:block;height:100%;background:#ff917c;border-right:2px solid #132635}
+#bpHelp,#modalBody #bpNote{color:#b6cadd;font-size:13px}
+#bpTree{display:grid;isolation:isolate;position:relative;max-height:200px;overflow:auto;scrollbar-width:thin;padding:0 2px;background:#08131f99;border-radius:8px;scrollbar-color:#32556a #0b1521}
+#bpTree>*{display:grid;align-items:center;grid-template-columns:1fr 54px 62px;gap:4px;text-align:left;position:relative;padding-right:10px;font-size:14px;line-height:1.23;color:#cde0ed;--edge:#ff9e84;overflow:visible;height:40px;border:none;border-radius:6px;background:transparent}
+#bpTree .bpEdge{cursor:pointer;min-height:40px}
+#bpTree b{font-weight:500;overflow-wrap:anywhere}
+#bpTree .bpEdge:hover{background:#90c7ef13}
+#bpTree .bpSafe{--edge:#75e4c9}
+#bpTree .bpEdge[aria-pressed=true]{background:linear-gradient(100deg,#247a6f52,#1436346e);box-shadow:inset 0 0 0 1px #5dbfa5}
+#bpTree .bpEdge:focus-visible{outline:2px solid #ace2ff;outline-offset:-2px}
+#bpTree i{background:var(--edge);position:absolute;top:20px;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 3px #0f1b27,0 0 12px color-mix(in srgb,var(--edge) 42%,transparent)}
+#bpTree .bpRoot i{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+#bpTree .bpEdge[aria-pressed=true] i{box-shadow:0 0 0 3px #0b1620,0 0 0 4px #72cfba}
+#bpTree svg{position:absolute;left:0;pointer-events:none;fill:none;stroke:#466276;stroke-width:1.5;overflow:visible;z-index:-1}
+#bpTree .bpSafe svg{stroke:#53bca7}
+#bpTree [aria-pressed=true] svg{stroke-dasharray:3 3;stroke:#9affdf}
+#bpTree span,#bpTree small{text-align:right;font-size:13px}
+#bpTree small{color:var(--edge)}
+.bpMethods,.bpFacts,.bpActions{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.bpMethods button,.bpActions button{min-height:40px;border-radius:7px;border:1px solid #39576b;color:#b8d2e3;font-weight:600;font-size:14px;padding:5px}
+.bpMethods button{display:flex;align-items:center;gap:6px;justify-content:center}
+.bpMethods button:disabled{opacity:.5;cursor:default}
+.bpMethods svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.bpMethods button[aria-pressed=true]{color:#a6e4ff;background:#19435d9e;border-color:#64a0c4}
+.bpMethods #bpOrbit[aria-pressed=true]{background:#342c4f;color:#dfc4ff;border-color:#9271c6}
+#bpSource{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:13px}
+#bpOrigin{max-width:100%;height:38px;border:1px solid #42667d;border-radius:6px;background:#0e2230;color:#d9ebfd;padding:0 7px;font:inherit}
+.bpRoute{font-size:14px;line-height:1.35;color:#b4e5ff}
+.bpFacts{font-size:13px;color:#99b2c7}
+.bpFacts>div{background:#132231;border-radius:7px;padding:8px 10px}
+.bpFacts b{display:block;margin-top:3px;color:#deefff;font-size:15px}
+.bpFacts b.bpShort,#modalBody #bpNote.bpWarn{color:#ffb584}
+.bpActions{grid-template-columns:1fr 2fr}
+#bpApply{color:#061722;background:#87d8fa;font-size:15px;border:none;line-height:1.25}
+#bpApply:disabled{opacity:.54;cursor:default}
+@media (prefers-reduced-motion:no-preference){.bpMeter i{transition:width .24s ease}}
+@media (max-width:410px),(max-height:690px){
+ #options:has(.bypass){padding:12px}
+ #options:has(.bypass) #modalBody{margin-top:5px}
+ #modalBody .bypass{gap:7px;font-size:13px}
+ .bypass .bpRisk{padding:8px;gap:4px}
+ #bpTree>*{font-size:13px;grid-template-columns:1fr 43px 48px;gap:3px;padding-right:6px}
+ #bpTree small,#bpTree span,#bpHelp,#modalBody #bpNote,#bpSource,.bpFacts{font-size:12px}
+ #branchPlan span,.bpNumbers span{font-size:12px}
+ #bpTree{max-height:160px}
+ .bpFacts>div{padding:6px}
+ .bpFacts b{font-size:14px}
+ .bpActions #bpApply,.bpMethods button,.bpRoute{font-size:13px}
+}
+@media(max-width:375px){#bpSource{grid-template-columns:1fr;gap:4px}#bpSource label{position:absolute;clip-path:inset(100%)}.bpNumbers b{font-size:16px}}
+@media(max-height:600px){#bpTree{max-height:128px}}
+
+@media (max-height:620px) and (max-width:519px){
+ #options:has(.bypass){padding:9px;max-height:97dvh}
+ #modalBody .bypass{gap:4px}
+ #bpTree{max-height:160px}
+ .bpFacts>div{padding:4px 6px}
+ .bpFacts b{margin-top:0}
+ #modalBody #bpNote,.bpRoute{font-size:12px}
+ #bpTree small{font-size:11px}
+ #bpTree>*{grid-template-columns:1fr 40px 49px}
+ .bpMethods button,.bpActions button{min-height:36px}
+ #bpOrigin{height:34px}
+}
+@media (max-height:480px) and (min-width:520px){
+ #options:has(.bypass){width:min(97vw,750px);max-height:98dvh;padding:5px 11px}
+ #options:has(.bypass) #modalName{font-size:17px}
+ #modalBody .bypass{grid-template-columns:1fr 1.05fr;gap:4px 12px;align-items:start}
+ .bypass .bpRisk{grid-area:1/1/3/2;padding:6px;max-width:100%;font-size:12px}
+ #bpHelp{grid-area:3/1}
+ #bpTree{grid-area:4/1/8/2;max-height:min(160px,calc(100dvh - 158px))}
+ #bpTree small{font-size:11px}
+ .bpMethods{grid-area:1/2}
+ #bpSource{grid-area:2/2;grid-template-columns:1fr}
+ #bpOrigin{height:34px}
+ #bpSource label{position:absolute;clip-path:inset(100%)}
+ #bpRoute{grid-area:3/2}
+ .bpFacts{grid-area:4/2}
+ #bpNote{grid-area:5/2}
+ .bpActions{grid-area:6/2}
+ .bpMethods button,.bpActions button{min-height:36px}
+ .bpFacts>div{padding:4px 6px}
+ .bpFacts b{margin-top:0}
+}

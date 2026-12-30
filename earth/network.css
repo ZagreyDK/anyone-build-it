@@ -1,0 +1,146 @@
+/* Линии и пункты подключения на поверхности планеты */
+#dock #connectMode,#goSource{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#86e6cd}
+#dock #connectMode{background:#75dfc20b;font-weight:600;font-size:13px;border:1px solid #74d9c226}
+#dock #connectMode[aria-pressed=true]{background:#82e6c52a;border-color:#76dfc3}
+#dock #connectMode svg,#goSource svg{width:18px;height:18px;flex-shrink:0}
+#usedPorts{font:13px Consolas,monospace}
+#linkBar{position:absolute;bottom:calc(var(--bottom) + 60px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#071420ed;border:1px solid #88ddcb42;backdrop-filter:blur(14px);color:#bfcedd;padding:4px 7px;display:flex;gap:10px;align-items:center;border-radius:10px;font-size:13px;box-shadow:0 6px 26px #0006;z-index:3}
+#linkBar button{padding:7px 8px;white-space:nowrap;border-radius:6px}
+#linkBar button:hover{background:#8ad6ff1a}
+#linkTip{font-size:12px;line-height:1.32}
+#centersList{color:var(--ice);background:#67c8ff12}
+#stopLink{font-size:20px;line-height:1}
+#wirePreview{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:4;color:#a8ffe1;filter:drop-shadow(0 0 4px #64f2db)}
+#wirePreview path{stroke:currentColor;stroke-width:2;stroke-dasharray:6 4;fill:none}
+#wirePreview circle{fill:#fff;stroke:currentColor;stroke-width:1}
+#sites .site-pin,.dcPin{touch-action:none;user-select:none;-webkit-user-select:none}
+.dcPin{pointer-events:auto;position:absolute;top:-12px;left:-12px;display:grid;place-items:center;width:24px;height:24px;cursor:pointer}
+.dcPin i{width:11px;height:11px;background:#0b1c2a;transform:rotate(45deg);border:1.5px solid var(--tone);box-shadow:0 0 0 2px #02122096,0 0 9px #0e223c;pointer-events:none}
+.dcPin.owned i{background:var(--tone);border:2px solid #102237;outline:1px solid var(--tone)}
+.dcPin.mine{cursor:crosshair}
+.dcPin.mine i{box-shadow:0 0 12px var(--tone)}
+.dcPin span{position:absolute;z-index:4;bottom:28px;padding:5px 9px;background:#071220f2;border-radius:6px;border:1px solid #a3d8f74d;display:none;color:var(--tone);white-space:nowrap;font-size:13px;pointer-events:none}
+.dcPin small{display:block;color:#cadbeb;font-size:11px}
+.dcPin.nearLeft span{left:0}
+.dcPin.nearRight span{right:0}
+.dcPin.source:before,.dcPin.hostile:before,.dcPin.target:before{content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--tone)}
+.dcPin.hostile:before{border-color:#ff8667;box-shadow:0 0 8px #f67d5e}
+.dcPin:is(:hover,:focus-visible,.target){z-index:6}
+.dcPin:is(:hover,:focus-visible,.target) span{display:block}
+.dcPin:is(:hover,:focus-visible,.target) i{width:14px;height:14px;border:2px solid white;box-shadow:0 0 12px var(--tone)}
+.wiring #sites .site-pin[aria-pressed=true]{cursor:crosshair}
+.centerList{display:grid;gap:5px;max-height:min(390px,44vh);overflow-y:auto;scrollbar-color:#426279 transparent}
+.centerList>div{display:grid;grid-template-columns:1fr 44px;background:#9bd2ff0a;border-left:2px solid var(--tone)}
+.centerList button:first-child{text-align:left;padding:9px 10px;color:var(--tone);font-size:14px}
+.centerList button:hover{background:#93d0ff15}
+.centerList small{display:block}
+.centerList button:last-child{font-size:25px;color:var(--ice)}
+#modalBody .netError{color:#ffb18a}
+.switchTiles{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:0 auto;width:min(100% - 30px,40vh,318px);gap:3px}
+.switchTiles button{position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px solid #405667;background:#102234;color:#718d9f;border-radius:7px;touch-action:manipulation}
+.switchTiles svg{width:100%;height:100%;stroke:currentColor;stroke-width:4;fill:none;stroke-linecap:round;pointer-events:none}
+.switchTiles circle{fill:#111f2f;stroke-width:2.5}
+.switchTiles button:hover{border-color:#a5eaff}
+.switchTiles button.lit{background:#103638;color:#72f1cf;border-color:#55bb9d}
+.switchTiles .start:before,.switchTiles .end:after{content:'▶';position:absolute;right:103%;color:#70edce;font-size:14px}
+.switchTiles .end:after{left:103%;right:auto;color:#ffca76}
+@container(max-width:630px){#linkBar{width:calc(100% - 26px);display:grid;grid-template-columns:1fr auto auto;gap:0 5px}#linkTip{grid-row:2;grid-column:1/-1;text-align:center;padding:2px 3px 4px}#dock #connectMode{padding-inline:7px}#usedPorts{display:none}#objective{width:150px}}
+@container(max-width:450px){#dock #connectMode svg{display:none}#dock #objective{width:110px}#linkTip{font-size:11px}#goSource{font-size:12px}}
+@container(max-width:350px){#dock{display:grid;grid-template-columns:repeat(4,1fr);gap:0}#dock #objective{width:100%;grid-column:1/-1}#dock button{min-height:29px;font-size:12px}#linkBar{bottom:calc(var(--bottom) + 82px)}#goSource svg{display:none}#linkBar button{padding:6px 3px;font-size:11px}}
+@container(max-width:225px){#linkBar{display:none}#dock{display:none}}
+@media(max-height:570px){#linkBar{top:calc(var(--head) + var(--bulletin));bottom:auto}#linkTip{display:none}}
+
+/* Испытания с управлением пальцем, мышью и с клавиатуры. */
+#field .puzzleTop{font:600 14px "Segoe UI",sans-serif;color:#c5f6df}
+#field .puzzleTop span{font-variant-numeric:tabular-nums;white-space:nowrap}
+#field .clockLine{height:3px;border-radius:4px;background:#1f3445;overflow:hidden}
+#field .clockLine i{display:block;height:100%;background:#76e3cd;transform-origin:left}
+#field .puzzle{position:relative;margin:0 auto;width:min(100%,40vh,308px);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));grid-template-rows:repeat(var(--n,4),minmax(0,1fr));touch-action:none;user-select:none;isolation:isolate}
+#field .puzzleNote{color:#a7bacd;font-size:13px;line-height:1.35;min-height:2.6em}
+#field .puzzle button{touch-action:none;min-width:0;min-height:0;padding:0;place-self:stretch;border-radius:7px;line-height:1;display:grid;place-items:center;margin:2px;background:#112437;color:#c8deed;border:1px solid #2c465c;font:600 clamp(14px,2.4vh,23px) "Segoe UI",sans-serif}
+#field .puzzle button:disabled{opacity:1}
+#field .puzzle button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#field .puzzle .wall{background:repeating-linear-gradient(130deg,#14202c 0 3px,#273240 3px 6px);border-color:#3b424d}
+#field .puzzle .checkpoint{z-index:2;color:#8dccff;border-radius:45%;background:#143451;border-color:#427da2}
+#field .puzzle .wired{background:#123d42;border-color:#235654}
+#field .puzzle .checkpoint.wired{background:#21695f;color:#cffff0}
+#field .puzzle .destination{background:#483923;border-color:#ffcf80;color:#ffdb91;box-shadow:0 0 8px #f4ab4447}
+#field .puzzle .head{box-shadow:inset 0 0 0 2px #7ce8c9}
+.traceBoard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;fill:none;stroke:#77f1cf;stroke-width:.12;stroke-linecap:round;stroke-linejoin:round}
+#field .sortBoard{--n:3;gap:6px;align-items:center;background:radial-gradient(ellipse at 50% 35%,#4bb6fc12,transparent 65%)}
+#field .sortBoard button{font-size:clamp(23px,4.7vh,44px);color:var(--port);border-color:var(--port);background:#102332}
+#field .sortBoard .packet{position:relative;grid-column:2;grid-row:1;z-index:3;border-radius:50%;cursor:grab;box-shadow:0 0 24px #98dcff17}
+#field .sortBoard button:not(.packet){grid-row:3}
+#field .sortBoard:before{content:'↙    ↓    ↘';color:#58788e;grid-area:2/1/3/4;white-space:pre;text-align:center;font-size:23px}
+#field [data-kind="0"]{--port:#78d5ff}#field [data-kind="1"]{--port:#ffc973}#field [data-kind="2"]{--port:#e69bfb}
+.challenge .tabs{display:none}
+@media(max-height:820px){#field{gap:8px;padding:9px}.challenge #test{gap:7px}.challenge #activities header{display:none}.challenge #activities{top:0}}
+@media(max-height:560px){#field .puzzle{width:min(100%,54vh)}.challenge #activityBody{padding-block:6px}}
+
+#studyMeter{font-size:12px;color:#b9cede;line-height:1.35;font-variant-numeric:tabular-nums}
+#studySource{margin-left:auto;color:#8adeff;font-size:12px;line-height:1.3;padding:4px 0}
+#studySource:hover,.paper a:hover{text-decoration:underline;color:white}
+.branch.specialRow{grid-template-columns: minmax(74px,1fr) repeat(2,1.3fr)}
+.branch.specialRow:last-child{grid-template-columns:minmax(74px,1fr) repeat(3,1fr)}
+.specialRow .tech[data-key="O"]{grid-column:2/-1;min-height:36px}
+.specialRow .tech[data-key="O"] .techName{display:flex;align-items:center;justify-content:center;gap:6px}
+.specialRow .tech[data-key="O"] svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;flex-shrink:0}
+.specialRow .tech[data-key="O"].open{background:linear-gradient(108deg,#12303b,#102436 70%,#102130)}
+.specialRow .tech[data-key="O"].learned{background:linear-gradient(108deg,#12394a,#153643 65%,#0b2530)}
+@container (min-width:655px){
+ .branch.specialRow:last-child{grid-template-columns:1fr repeat(3,1.05fr) 1.65fr}
+ .branch.specialRow:last-child .tech[data-key="O"]{grid-column:auto}
+}
+.specialRow .techName{display:block;font:500 clamp(11px,2.4cqw,14px)/1.16 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+.specialRow .tech{padding:4px 2px}
+.specialRow .stepNumber{display:none}
+.specialRow .tech.learned .techName:before{content:'◆ ';font-size:10px}
+.specialRow .tech+.tech:before{display:none}
+#studyHint{position:fixed;z-index:31;width:min(338px,calc(100vw - 24px));max-height:calc(100vh - 18px);overflow:auto;background:linear-gradient(145deg,#102232fa,#08121efc);padding:17px 19px;border:1px solid #53697c;border-radius:11px;box-shadow:0 12px 42px #0108119c;color:#dae9f4;pointer-events:auto}
+.paper h3{margin:4px 0;font:600 19px/1.2 "Segoe UI",sans-serif}
+.paper p,#modalBody .paper p{font-size:14px;line-height:1.4;margin:5px 0 12px;color:#c0d0e0}
+.paper small,#modalBody .paper small{display:block;font-size:12px;color:var(--tone)}
+.paper .studyEffect,#modalBody .paper .studyEffect{color:#ebf4ff;border-bottom:1px solid #63779055;padding-bottom:12px}
+.paper a{display:block;font-size:13px;line-height:1.3;color:#92d9f9;text-decoration:none;overflow-wrap:anywhere}
+@container (max-width:330px){
+ .branch.specialRow,.branch.specialRow:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .branch.specialRow .branchName{grid-column:1/-1}
+ .branch.specialRow:last-child .tech[data-key="O"]{grid-column:auto}
+}
+@media(max-width:759px){#studyHint{display:none}#studySource{font-size:11px}#studyMeter{font-size:11px}}
+
+#mixer {max-height:calc(100dvh - 100px);overflow-y:auto;scrollbar-width:thin}
+#mixer select{display:block;width:100%;margin:12px 0 4px;box-sizing:border-box;font:14px "Segoe UI",sans-serif;color:#c3e3f7;background:#101e2c;padding:7px 8px;border:1px solid #3e566b;border-radius:6px}
+
+.showYield .dcPin:not(.owned):not(:hover):not(.target):not(:focus-visible):after{content:attr(data-units);position:absolute;top:17px;left:15px;pointer-events:none;color:#e3f2ff;background:#031225bc;border-radius:4px;padding:1px 3px;text-shadow:0 1px 2px #030910;font:600 10px/1.1 'Segoe UI',sans-serif}
+#tryFree,#tryGate{touch-action:manipulation}
+
+#studyMeter{width:100%;text-align:left;white-space:pre-wrap;min-height:26px;padding:4px 0;color:#a8c9df}
+#studyMeter:not(:disabled):hover{color:#77e6ce}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.plans .planBranch{display:grid;grid-template-columns:auto auto;gap:4px 6px;min-height:52px;padding:8px 9px;border:1px solid #405667;background:#102234;color:var(--tone);border-radius:7px;font:600 13px "Segoe UI",sans-serif;text-align:left}
+.plans .planBranch span:nth-child(2){font-weight:400;color:#ffe1b4;text-align:right}
+.plans .planBranch small{grid-column:1/-1;color:#c1d1dc;font-size:12px;font-weight:400}
+.plans .planBranch:is(:hover,[aria-pressed=true]):enabled{border-color:var(--tone);background:#193149}
+.plans .planBranch:disabled{opacity:.6}
+@media(max-width:480px){.plans .planBranch{display:flex;flex-direction:column;justify-content:center;padding:7px;gap:1px}}
+
+
+#modalBody .outagePath{padding:15px 16px;border:1px solid #ec855d6e;background:linear-gradient(115deg,#512c294d,#191e2f57);border-radius:8px}
+.outagePath span,.outagePath strong{display:block;color:#ffaf90;font-size:13px}
+.outagePath strong{color:#f5f8fc;font-size:19px;margin-top:7px}
+#modalBody .outagePath p{margin-bottom:0}
+.recoveryFacts{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:#90aaba;gap:7px}
+.recoveryFacts b{color:#f2f7ff;margin-left:4px}
+#modalBody .recoveryChoice{display:grid;gap:6px;min-height:60px;border:1px solid #fed38e88;background:linear-gradient(118deg,#63482455,#1a2934);border-radius:8px;text-align:left;width:100%;padding:12px 15px;color:#ffdc9a;line-height:1.4}
+#modalBody .recoveryChoice strong{font-size:15px}
+#modalBody .recoveryChoice span{font-size:13px;color:#d4dfeb}
+#modalBody .recoveryChoice.land{color:#8fe5cb;border-color:#85e7d066;background:linear-gradient(125deg,#17444580,#162a37)}
+#modalBody .recoveryChoice:hover:enabled{border-color:currentColor}
+#modalBody .recoveryChoice:disabled{opacity:.55}
+.dcPin.reserved i{background:#463628;box-shadow:0 0 0 3px #ffd59242;outline:1px dashed #ffda92}
+
+#simStatus{display:grid;gap:8px;font-variant-numeric:tabular-nums}
+#simFill{width:100%;height:6px;accent-color:#74d7fd}
+#simStatus p{margin:0;color:#d0dce8} 
+#simProgress{font-size:clamp(18px,5.6cqw,26px);color:#89deff}

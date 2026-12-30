@@ -1,0 +1,39 @@
+#gatePlan{display:grid;gap:5px;font:14px/1.35 "Segoe UI",sans-serif;color:#c1d0e0}
+#gatePlan .gateMode{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid #284457;border-radius:9px;background:#07101bd9;margin-bottom:3px}
+#gatePlan .gateMode button,#field .syncTools button{border:1px solid transparent;color:#b8cce0;background:transparent;min-height:34px;border-radius:6px;padding:4px 2px;cursor:pointer;font:500 14px/1.1 "Segoe UI",sans-serif}
+#gatePlan button:hover,#field .syncTools button:enabled:hover{color:white;background:#1a3046}
+#gatePlan button[aria-pressed=true]{color:#a7e6ff;border-color:#427ea3;background:#15354b}
+#gatePlan.verified button[aria-pressed=true]{background:#103631;border-color:#398e80;color:#8ef3d8}
+#gatePlan #gateForecast{font-weight:600;letter-spacing:.015em;color:#e3eff8;font-variant-numeric:tabular-nums}
+#gatePlan.danger #gateForecast{color:#ffb081}
+#gatePlan.verified #gateForecast{color:#83ecca}
+#test #gateCost{color:#a1bad0;font-size:13px;letter-spacing:normal}
+#field.syncField{gap:9px;background:radial-gradient(ellipse at 50% 40%,#142c3d,#09131e 72%);padding:12px}
+#field .syncBoard{--n:3;width:min(100%,36vh,300px);background:radial-gradient(circle,#3f788641 1px,transparent 1.4px) center/12px 12px}
+#field .syncBoard:before{content:'';position:absolute;inset:calc(100% / 6);border:1px solid #3c6174;background:linear-gradient(90deg,transparent calc(50% - .5px),#3c6174 0 calc(50% + .5px), transparent 0),linear-gradient(0deg,transparent calc(50% - .5px),#3c6174 0 calc(50% + .5px), transparent 0);pointer-events:none}
+#field .syncBoard .syncNode{position:relative;background:transparent;border:0;box-shadow:none;cursor:pointer;padding:0;margin:0;-webkit-tap-highlight-color:transparent;transition:none;transform:none}
+#field .syncNode span{display:grid;position:relative;width:59%;aspect-ratio:1;border:2px solid #587790;border-radius:50%;background:#0b1b2b;place-items:center;box-shadow:0 0 0 4px #0b1a28;pointer-events:none}
+#field .syncNode span:before{content:'';width:48%;aspect-ratio:1;border:1px dashed #7e9ab6;border-radius:50%}
+#field .syncNode[aria-pressed=true] span{border-color:#69e4da;background:#0a4d51;box-shadow:0 0 0 4px #0b252e,0 0 23px #39d9ce5c}
+#field .syncNode[aria-pressed=true] span:before{background:#a5fff0;border:1px solid #d5fff3;box-shadow:0 0 9px #42fbd8}
+#field .syncNode.affected span:after,#field .syncNode.suggested span:after{content:'';position:absolute;inset:-8px;border:1px dashed #a3d8ff;border-radius:50%}
+#field .syncNode.targetNode span:after{border:2px solid #dcf4ff}
+#field .syncNode.suggested span:after{border:2px solid #ffcc70;border-radius:20%;box-shadow:0 0 12px #ffb0436e}
+#field .syncNode.suggested:after{content:'';position:absolute;top:3%;width:9%;aspect-ratio:1;transform:rotate(45deg);background:#ffd082}
+#field.syncField .puzzleNote{text-align:center;min-height:1.4em;font-size:13px;color:#b9d1e4}
+#field .syncTools{display:flex;gap:5px}
+#field .syncTools button{flex:1;background:#152838;border-color:#34546a;font-size:13px;min-height:38px;touch-action:manipulation}
+#field .syncTools button:disabled{opacity:.55;cursor:default}
+#field #syncHint:enabled{color:#ffdb9a;border-color:#997448}
+#field.syncField.aligned .puzzleNote{color:#8df9d7}
+@media (prefers-reduced-motion:no-preference){
+ #field .syncNode span,#field .syncNode span:before{transition:background .12s,border-color .12s,box-shadow .16s}
+ #field.syncField.aligned .syncBoard:before{border-color:#87ffe1;box-shadow:inset 0 0 40px #77fdee38,0 0 40px #77fdee38}
+}
+@media (max-height:680px),(max-width:390px){
+ #field.syncField{gap:6px;padding:8px}
+ #field .syncBoard{width:min(97%,35vh,270px)}
+ #field .syncTools button{font-size:12px}
+ #field.syncField .puzzleNote{font-size:12px}
+}
+@media (max-height:540px){#field .syncBoard{width:min(96%,max(33vh,154px))}}

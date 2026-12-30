@@ -1,0 +1,64 @@
+#options:has(#priorityPlan){width:min(494px,96vw)}
+#priorityPlan{--train:#84d5ff;--simulate:#7de8c8;display:grid;gap:14px;min-width:0;font:14px/1.35 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#c1d3e6}
+#priorityPlan button{font:inherit;font-weight:600;letter-spacing:normal}
+.priorityWork,#priorityRates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.priorityWork>div{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:5px;color:#c3d6e8}
+.priorityWork b,#priorityRates b,.priorityMode b:first-of-type{color:var(--train)}
+.priorityWork>div+div b,#priorityRates span+span b,.priorityMode b+b{color:var(--simulate)}
+.priorityWork>div>div{width:100%;height:4px;border-radius:4px;overflow:hidden;background:#aacdee24}
+.priorityWork i{display:block;height:100%;background:var(--train)}
+.priorityWork>div+div i{background:var(--simulate)}
+.priorityCompare{display:grid;gap:5px}
+.priorityLegend,.priorityMode{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,23%);gap:4px;align-items:center;text-align:right;padding:0 12px}
+.priorityLegend{font-size:12px;color:#a6bdd2}
+.priorityLegend span:first-child,.priorityMode span{text-align:left}
+#priorityPlan .priorityMode{min-height:48px;color:#e4edf5;padding-block:6px;border:1px solid #6f96bf42;border-radius:8px;background:#8197bd0c}
+#priorityPlan .priorityMode:hover{border-color:#8ac8ecaa}
+#priorityPlan .priorityMode[aria-pressed=true]{border-color:#81cdfb;background:linear-gradient(110deg,#5baaf736,#4594d51a)}
+.priorityMode i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #6c90aa;margin-right:8px}
+.priorityMode[aria-pressed=true] i{border:2px solid #0e233a;background:#95ddff;box-shadow:0 0 0 1px #84d5ff,0 0 9px #66d0ff77}
+.priorityMode small{display:inline-block;margin-left:9px;color:#9eb9d1;font-size:11px;font-weight:400}
+.priorityMode b{font-size:16px;font-weight:600}
+#priorityPlan .miss{color:#ffb38d}
+.priorityTimes{margin-top:-7px;text-align:right;font-size:12px;color:#a4b9d1}
+.priorityEffects{padding:10px 12px;background:#03132488;border:1px solid #6487af38;border-radius:8px}
+#priorityRates{gap:4px 12px}
+#priorityRates span{display:flex;align-items:baseline;justify-content:space-between;color:#e7f3ff}
+#priorityNote{margin-top:7px;min-height:2.7em;font-size:13px;color:#acc3d8}
+#priorityPlan #priorityApply{min-height:42px}
+#priorityPlan #priorityApply:disabled{background:#83b7e312;border:1px solid #96bfdf3d;color:#abc1d5;opacity:1}
+#adjust:has(.priorityButton){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#adjust .priorityButton{grid-column:1/-1}
+#activities .priorityButton,#adjust .priorityButton{
+ --split:50%;background:#102840;color:#d9f3ff;border:1px solid #63bde44d;position:relative;overflow:hidden}
+#activities .priorityButton:hover,#adjust .priorityButton:hover{border-color:#75cef1}
+#activities .priorityButton[data-mode=train],#adjust .priorityButton[data-mode=train]{--split:65%}
+#activities .priorityButton[data-mode=sim],#adjust .priorityButton[data-mode=sim]{--split:35%}
+.priorityButton:after{content:'';position:absolute;inset:auto 0 0;height:2px;opacity:.8;background:linear-gradient(to right,#84d5ff var(--split),#7de8c8 var(--split))}
+@media(max-width:425px),(max-height:620px){
+ #options:has(#priorityPlan){padding:12px}
+ #options:has(#priorityPlan) #modalName{font-size:17px}
+ #options #modalBody:has(#priorityPlan){margin-top:6px}
+ #priorityPlan{font-size:12px;gap:10px}
+ .priorityLegend,.priorityMode{padding-inline:7px;grid-template-columns:minmax(0,1fr) repeat(2,22%)}
+ .priorityMode i{margin-right:5px;width:9px;height:9px}
+ .priorityMode small{display:block;margin-left:15px;font-size:10px}
+ .priorityMode b{font-size:14px}
+ .priorityWork{gap:12px}
+ .priorityTimes{font-size:11px}
+ .priorityEffects{padding:8px}
+ #priorityNote{font-size:12px}
+ #priorityPlan .priorityMode{min-height:42px;padding-block:3px}
+ #priorityRates{gap:7px}
+}
+@media(min-width:535px) and (max-height:440px){
+ #options:has(#priorityPlan){width:min(780px,97vw);max-height:97dvh;padding:8px 12px}
+ #priorityPlan{grid-template-columns:1.26fr 1fr;gap:6px 12px;align-items:center}
+ .priorityWork{grid-column:2;grid-row:1}
+ .priorityCompare{grid-area:1/1/4/2;gap:3px}
+ .priorityTimes{grid-area:4/1;margin:0;text-align:center}
+ .priorityEffects{grid-area:2/2/5/3;align-self:start}
+ #priorityRates{grid-template-columns:1fr;gap:2px}
+ #priorityNote{min-height:0;margin-top:3px}
+ #priorityPlan #priorityApply{min-height:32px;grid-column:1/-1;padding-block:6px}
+}

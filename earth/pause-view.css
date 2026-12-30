@@ -1,0 +1,71 @@
+/* Настройки времени кампании и причина остановки над картой. */
+#tempo.hasStops{position:relative}
+#tempo.hasStops:after{content:'';position:absolute;top:5px;right:4px;width:3px;height:7px;border-inline:2px solid #7af1cf;filter:drop-shadow(0 0 3px #68eccc88)}
+#options:has(.eventStops) #modalBody{gap:12px}
+#modalBody .timeGuide{font-size:14px;line-height:1.4;margin:0}
+.eventStops{display:grid;gap:8px;padding-top:12px;border-top:1px solid #334455}
+.eventStops h3{margin:0;color:#e3eff7;font-weight:600;font-size:17px}
+#stopCount{color:#8edfcf;font-size:14px;font-variant-numeric:tabular-nums}
+#stopRules{display:grid;gap:4px}
+#stopRules .stopOption{display:grid;grid-template-columns:24px 1fr 36px;gap:12px;align-items:center;text-align:left;background:#0c1a28;color:#b9c9d8;border:1px solid #273c50;border-radius:8px;min-height:56px;padding:8px 11px;cursor:pointer;line-height:1.3}
+#stopRules .stopOption[aria-checked=true]{border-color:#386a69;background:linear-gradient(95deg,#10343599,#0e27309c);color:#e0fff8}
+#stopRules .stopOption:hover{border-color:#6390a7}
+#stopRules .stopOption:focus-visible{outline:2px solid #a7e4ff;outline-offset:1px}
+#stopRules svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:#86a8bd}
+#stopRules [aria-checked=true] svg{color:#79e3cc}
+#stopRules b{font-size:15px;font-weight:600}
+#stopRules small,#modalBody #stopGuide{display:block;color:#a8bfd0;font-size:13px;font-weight:400;line-height:1.35}
+#stopRules i{position:relative;display:block;width:34px;height:20px;border:1px solid #456076;border-radius:12px;background:#172b3b}
+#stopRules i:before{content:'';position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#90a9bc}
+#stopRules [aria-checked=true] i{border-color:#6bcdb5;background:#176258}
+#stopRules [aria-checked=true] i:before{background:#aaffeb;transform:translateX(14px)}
+#stopGuide{padding:3px 1px 0}
+#dispatch[data-stop]{background:linear-gradient(110deg,#0b1928f8,#111d2afa);border-color:color-mix(in srgb,var(--tone) 48%,transparent)}
+#dispatch[data-stop] .signalIcon{display:none}
+#dispatch #stopLabel{font-size:12px;display:inline-flex;gap:8px;align-items:center;color:#e6edf2;white-space:nowrap;letter-spacing:.02em;border-right:1px solid #627d945e;padding-right:10px}
+#stopLabel:before{content:'';display:block;border-inline:3px solid var(--tone);height:10px;width:3px;box-sizing:content-box}
+@media (prefers-reduced-motion:no-preference){#stopRules i:before{transition:transform .14s,background .14s}}
+@media(max-height:700px),(max-width:430px){
+ #options:has(.eventStops){padding:14px}
+ #options:has(.eventStops) #modalBody{gap:9px;margin-top:8px}
+ #options:has(.eventStops) .timeGuide{font-size:13px}
+ .eventStops{padding-top:7px;gap:5px}
+ .eventStops h3{font-size:15px}
+ #stopRules .stopOption{grid-template-columns:20px 1fr 34px;gap:7px;padding:6px;min-height:49px}
+ #stopRules small,#modalBody #stopGuide{font-size:12px}
+ #stopRules b{font-size:14px}
+ #stopRules svg{width:18px;height:18px}
+}
+@media(max-width:560px){
+ #dispatch[data-stop]{grid-template-columns:auto minmax(0,1fr) auto auto}
+ #dispatch[data-stop] #stopLabel{grid-area:1/1;font-size:11px;padding-right:5px;gap:5px}
+ #dispatch[data-stop] #signalName{grid-area:1/2;overflow:hidden;text-overflow:ellipsis}
+ #dispatch[data-stop] #signalTime{grid-area:1/3}
+ #dispatch[data-stop] #signalAct{grid-area:1/4}
+ #dispatch[data-stop] #signalBody{grid-area:2/1/3/5}
+}
+@media(max-width:360px){#dispatch[data-stop]{gap:0 4px}#dispatch[data-stop] #signalAct{font-size:11px}#dispatch #stopLabel{letter-spacing:normal}}
+@media(max-width:355px){
+ #stopRules .stopOption{grid-template-columns:16px 1fr 34px;padding-inline:5px;gap:6px}
+ #stopRules svg{width:16px;height:16px}
+ #options:has(.eventStops){padding:12px}
+ #options:has(.eventStops) .timeGuide{font-size:12px}
+ #dock #tempo.hasStops{padding-right:10px}
+ #dock #tempo.hasStops:after{right:3px;top:3px;height:6px;width:2px}
+}
+@media (min-width:520px) and (max-height:490px){
+ #options:has(.eventStops){width:min(700px,95vw);padding:10px 12px}
+ #options:has(.eventStops) #modalName{font-size:18px}
+ #options:has(.eventStops) #modalBody{margin-top:5px;gap:6px}
+ #stopRules{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .eventStops{gap:4px;padding-top:5px}
+ #options:has(.eventStops) .timeGuide{font-size:12px}
+ #options:has(.eventStops) .speeds button{min-height:36px;padding:4px}
+}
+@media (min-width:520px) and (max-width:599px) and (max-height:490px){
+ #stopRules .stopOption{grid-template-columns:1fr 34px}
+ #stopRules svg{display:none}
+}
+@media (min-width:520px) and (max-height:350px){
+ #options:has(.eventStops) .timeGuide{display:none}
+}

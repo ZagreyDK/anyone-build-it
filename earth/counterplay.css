@@ -1,0 +1,90 @@
+/* Ход соперника и подготовка к ответу */
+#options:has(.contestView){
+ width:min(498px,95vw);padding:clamp(12px,3vw,22px);scrollbar-width:thin;
+}
+#options:has(.contestView) h2{line-height:1.15;font-size:clamp(18px,4.6vw,23px)}
+#modalBody:has(.contestView){margin-top:8px;grid-template-columns:minmax(0,1fr)}
+.contestView{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:14px;line-height:1.37;
+ --accent:#8bd8ff;--cpGreen:#82ebce;--cpWarn:#ffb480;font-variant-numeric:tabular-nums
+}
+.cpHead,.cpHead span,.cpPoints,.cpCompare,.cpMetrics,#prepOpen,.cpOption{
+ display:flex;align-items:center;gap:6px
+}
+.cpPoints{color:#ffcf8d;gap:3px;white-space:nowrap;font-weight:600}
+.contestView svg{width:16px;height:16px}
+.cpHead{justify-content:space-between;font-size:14px;color:#bed3e5;padding-bottom:2px}
+.cpHead span:not(.cpPoints){font-size:13px;color:#afc5da}
+.cpHead span:not(.cpPoints) svg{width:13px;height:13px}
+.cpRisk,.cpPreview{
+ display:grid;gap:7px;min-width:0;padding:13px 15px;border-radius:4px;
+ background:linear-gradient(112deg,#713d2c50,#351e2712);
+ border-left:3px solid var(--cpWarn)
+}
+.cpRisk[data-crisis=true]{--cpWarn:#ff9785;background:linear-gradient(112deg,#872d355a,#581e271d)}
+.cpCaption{font-weight:600;color:var(--cpWarn);font-size:13px}
+.cpMetrics{gap:0;align-items:stretch}
+.cpMetrics .cpCompare{display:grid;align-content:space-between;gap:2px;flex:1}
+.cpMetrics .cpCompare+.cpCompare{padding-left:16px;border-left:1px solid #9faab83d}
+.cpCompare{justify-content:space-between;color:#c3d6e5;font-size:13px}
+.cpCompare strong{color:#ecf7ff;white-space:nowrap}
+.cpMetrics .cpCompare strong{color:#fff3e7;font-size:clamp(16px,4.6vw,20px)}
+.cpCompare i{color:var(--cpWarn);font-style:normal;padding:0 2px}
+.cpUrgent{color:var(--cpWarn);font-weight:600}
+.cpNote{color:#c7d7e6;font-size:13px;overflow-wrap:anywhere}
+.cpReceipt{color:var(--cpGreen);font-size:13px}
+#prepOpen,.cpOption{
+ text-align:left;padding:10px 12px;border-radius:7px;border:1px solid #3c617d;
+ background:linear-gradient(118deg,#1130479c,#0d213368);color:#e4f2ff;gap:8px;min-height:44px
+}
+#prepOpen span,.cpOption .cpPoints{margin-left:auto}
+#prepOpen span,#prepOpen svg{color:#94dbff}
+#prepOpen span{font-size:13px}
+#prepOpen svg{width:19px;height:19px}
+#prepOpen:hover,.cpOption:hover:enabled{border-color:var(--accent)}
+.contestView .action{min-height:44px;font-size:16px;flex-wrap:wrap;gap:5px}
+#counter{display:grid;grid-template-columns:minmax(0,1fr);text-align:center;gap:2px;padding:8px}
+#modalBody #counter small{font-weight:500;line-height:1.25;color:#10354c;font-size:13px}
+.cpActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cpActions .minor{display:grid;align-items:center;gap:3px;min-height:54px;padding:8px 4px;font-weight:600}
+#modalBody .cpActions small{color:#b4cadf;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:400}
+#yieldLab{background:transparent;color:#ffc0ab;border-color:#94585385}
+#yieldLab:hover{background:#51262c77}
+.cpList,#prepEffect{display:grid;gap:7px}
+.cpOption{width:100%;border-color:#314a61;background:#0d1e2c}
+.cpOption b{font-weight:500}
+.cpOption i{border-radius:50%;width:15px;height:15px;border:1px solid currentColor;flex:none}
+.cpOption[aria-pressed=true]{color:var(--cpGreen);border-color:#529d90;background:linear-gradient(112deg,#1350479f,#102d37)}
+.cpOption[aria-pressed=true] i{background:radial-gradient(circle,currentColor 0 3px,transparent 4px)}
+.cpPreview{--cpWarn:var(--cpGreen);background:linear-gradient(112deg,#13423f88,#0c283780)}
+.cpTrail{color:var(--cpGreen);font-size:13px;font-weight:600}
+.cpPreview .cpCaption{border-top:1px solid #88a6bf38;padding-top:7px}
+.cpPending{color:#ffda99;font-size:13px}
+#prepCommit .cpPoints{color:inherit;border-left:1px solid #104f705e;padding-left:9px;margin-left:4px}
+@media(max-height:710px),(max-width:440px){
+ #options:has(.contestView){padding:14px;max-height:96dvh}
+ .contestView{gap:8px;font-size:13px;line-height:1.32}
+ .cpRisk,.cpPreview{gap:6px;padding:10px 11px}
+ #modalBody:has(.contestView){margin-top:6px}
+ .cpNote,.cpCaption,.cpPending,.cpTrail,.cpReceipt,.cpHead span:not(.cpPoints){font-size:12px}
+ .cpActions .minor{font-size:13px}
+ .contestView .action{font-size:15px}
+ #prepOpen,.cpOption{min-height:40px;padding:7px 10px}
+ #modalBody #counter small,#modalBody .cpActions small{font-size:12px}
+ #yieldLab,#prepBack{padding:9px}
+}
+@media(max-height:610px),(max-width:345px){
+ #options:has(.contestView){padding:9px 11px}
+ #modalBody:has(.contestView){margin-top:3px}
+ .contestView{gap:6px;line-height:1.25}
+ .cpHead,.cpCompare{font-size:12px}
+ .cpMetrics .cpCompare strong{font-size:15px}
+ .cpMetrics .cpCompare+.cpCompare{padding-left:8px}
+ .cpHead span:not(.cpPoints) svg{display:none}
+ .cpRisk,.cpPreview{gap:5px;padding:8px}
+ #prepOpen,.cpOption{padding:6px 8px;min-height:38px;gap:5px}
+ #prepOpen span{font-size:11px}
+ #counter{padding:6px}
+ .cpActions .minor{min-height:44px;padding:6px 3px}
+ .contestView .action{min-height:39px}
+}

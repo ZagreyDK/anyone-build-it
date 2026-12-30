@@ -1,0 +1,78 @@
+/* Если обе шторки открыты на телефоне, в одной из них остаётся треть экрана. */
+@container (max-width: 360px) {
+  #studyMeter {
+    flex: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container (max-width: 214px) {
+  /* Точка выхода из узкого режима видна без перетаскивания края. */
+  #treeBody .summary { gap: 5px; flex: none; }
+  #treeBody #enlarge {
+    display: block;
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    z-index: 4;
+    width: calc(100% - 58px);
+    min-height: 34px;
+    padding: 5px 0;
+    border: 1px solid #735b3d;
+    border-radius: 5px;
+    background: #30251d80;
+    font-size: clamp(10px, 8.8cqw, 12px);
+  }
+  #upgrades #treeBody { gap: 6px; }
+  #treeBody #nextGoal { padding: 6px; overflow-wrap: anywhere; }
+  #nextGoal small { display: none; }
+  #treeBody #nextGoal b { font-size: 12px; }
+  #nextGoal b span { display: none; }
+  #upgrades footer { display: flex; flex-direction: column; overflow: hidden; }
+  #details { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  #upgrade { flex: none; }
+  #details, #upgrade, #upgrade > span { min-width: 0; overflow-wrap: anywhere; }
+  #details .row { justify-content: center; }
+  #studySource { min-height: 28px; }
+  #details #pre button { margin: 0; overflow-wrap: anywhere; }
+  #activities .tabs { margin: 0 12px 0 6px; justify-content: space-around; }
+  #activities .tabs button { font-size: 11px; min-height: 29px; }
+  #race, #test { gap: 10px; overflow-wrap: anywhere; }
+  #race .competitor, #race #dossier, #test .milestone, #test .practice {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px;
+  }
+  #race .competitor b, #race .competitor em, #test h2 { font-size: 12px; }
+  #race .competitor small, #race #dossier, #test .milestone, #test .practice { font-size: 11px; }
+  #race .minor, #test .minor, #test .action { padding-inline: 3px; font-size: 12px; }
+}
+@container (max-width: 188px) {
+  /* В пять колонок для уровня остаётся меньше 24px. Разносим по рядам. */
+  #skills .branch { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  #skills .branch.specialRow { grid-template-columns: minmax(0, 1fr); }
+  #skills .tech { min-height: 30px; }
+  #skills .tech + .tech::before { display: none; }
+  #skills .tech.target::after { top: 2px; right: 2px; }
+  #details #description, #details #pre { font-size: 11px; line-height: 1.35; }
+  #details .row { text-align: center; }
+  #studyMeter { text-align: center; }
+  #activities .tabs button[data-tab="race"] { width: 100%; }
+  #race .competitor, #race #dossier { padding-inline: 3px; }
+  #race .competitor b, #race .competitor em { font-size: 11px; }
+}
+@container (max-width: 130px) {
+  #skills .branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #details #studySource { font-size: 10px; }
+  #details #effect, #skills .branchName { font-size: 11px; }
+  #race #dossier h2 { font-size: 11px; }
+  #treeBody #nextGoal { padding: 4px; }
+  #treeBody #nextGoal b { font-size: 11px; }
+}
+@container (max-width: 116px) {
+  #upgrade { font-size: 10px; }
+  #treeBody #enlarge { font-size: 0; }
+  #treeBody #enlarge::after { content: "↔"; font-size: 18px; }
+  #details #studySource { font-size: 0; }
+  #details #studySource::after { content: "Справка ↗"; font-size: 11px; }
+}

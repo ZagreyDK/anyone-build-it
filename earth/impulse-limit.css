@@ -1,0 +1,120 @@
+/* Цена импульса и ограничитель занимают прежнее место кнопки. */
+#impulsePad{display:grid;grid-template-columns:minmax(0,1fr) clamp(53px,15cqw,76px);gap:8px;max-width:462px;margin:auto}
+#activities #runFoot #impulse{min-width:0;max-width:none;padding:4px 5px;line-height:1.13}
+#impulse>span,#limitButton{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#impulseCost{font-size:clamp(11px,2.7cqw,13px);font-weight:500;opacity:.86;font-variant-numeric:tabular-nums}
+#limitButton{font-weight:600;line-height:1.1;min-width:0;font-size:clamp(11px,2.8cqw,14px);border:1px solid #496980;background:#0d1e30;border-radius:6px;color:#b9d8ec}
+#limitButton svg{width:18px;height:18px}
+#limitButton:not([data-limit="0"]){color:#7ee9cc;border-color:#509d8d;background:#112b31}
+#limitButton:hover,#limitButton:focus-visible{color:#fff;border-color:var(--ice)}
+#impulsePad[data-state=near] #impulse{background:#ffcf8e}
+#impulsePad[data-state=danger] #impulse{background:#ff997e}
+#impulsePad[data-state=blocked] #limitButton{color:#ffd090;border-color:currentColor;background:#402e1f}
+#impulsePad[data-state=blocked] #impulse{color:#f3cda4;box-shadow:inset 0 0 0 1px #ffcd8e4a}
+#impulsePad[data-state=danger] #impulseCost{font-weight:650;opacity:1}
+#limitPanel{display:grid;gap:12px;line-height:1.4;font-variant-numeric:tabular-nums}
+.impulseProjection{display:grid;gap:5px;border-left:2px solid currentColor;padding:9px 13px;background:linear-gradient(110deg,#3b91ba18,transparent);color:#89daff;font-size:14px}
+.impulseProjection.caution{color:#ffb586;background:linear-gradient(110deg,#a2563a26,transparent)}
+.impulseProjection div:first-child,.cutoffHead{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.impulseProjection strong{font-size:clamp(18px,4.6vw,23px);line-height:1.2}
+.impulseProjection>span{color:#c6d9eb;font-size:13px}
+.impulseRate{display:flex;align-items:baseline;gap:4px 10px;justify-content:space-between;font-size:13px}
+.impulseRate b{white-space:nowrap}
+.alarmTrack{height:5px;position:relative;background:#35465a;margin:5px 0}
+.alarmTrack i{display:block;height:100%;background:currentColor}
+.alarmTrack b{position:absolute;height:11px;width:2px;top:-3px;background:#a6bad0;box-shadow:0 0 0 1px #0f1f30}
+.alarmTrack b.chosen{background:#8ff0cc;box-shadow:0 0 7px #8ff0cc;width:4px}
+.cutoffHead{color:#bacbdd;font-size:13px}
+.cutoffs{display:grid;gap:5px}
+.cutoff{display:grid;align-items:center;grid-template-columns:16px 3.4em 1fr auto;gap:9px;padding:8px 12px;min-height:44px;text-align:left;background:#0a192a;color:#c9d9e8;border:1px solid #354c62;border-radius:7px;font-size:15px}
+.cutoff i{border-radius:50%;border:1px solid currentColor;width:14px;height:14px}
+.cutoff strong{font-family:Consolas,monospace}
+.cutoff[data-cutoff="0"] span{grid-column:2/-1}
+.cutoff[aria-pressed=true]{color:#87eed3;border-color:#549f90;background:linear-gradient(110deg,#103638,#102335)}
+.cutoff[aria-pressed=true] i{background:currentColor;box-shadow:inset 0 0 0 3px #102530}
+.cutoff:hover,.cutoff:focus-visible{border-color:var(--ice)}
+@container(max-width:300px){
+ #impulsePad{gap:5px;grid-template-columns:minmax(0,1fr) 46px}
+ #impulseCost{font-size:11px}
+ #impulseName{font-size:13px}
+}
+@container(max-width:185px){
+ #impulsePad{grid-template-columns:100%;gap:4px}
+ #limitButton{min-height:34px;flex-direction:row;gap:4px}
+ #limitButton svg{width:15px;height:15px}
+ #impulseName{font-size:12px}
+ #impulseCost{font-size:10px}
+ #activities #runFoot #impulse{padding:4px 1px}
+}
+@media(max-height:650px),(max-width:400px){
+ #options:has(#limitPanel){padding:14px}
+ #options:has(#limitPanel) h2{font-size:18px}
+ #limitPanel,#modalBody:has(#limitPanel){gap:8px}
+ .cutoff{min-height:39px;font-size:13px;padding:6px 9px;gap:6px}
+ .cutoffHead,#limitPanel small,.impulseProjection>span{font-size:12px}
+ .impulseProjection{gap:3px;padding:7px 10px;font-size:13px}
+ .impulseRate{font-size:12px}
+ .alarmTrack{margin:4px 0 5px}
+}
+@media(max-height:600px){
+ #options:has(#limitPanel){padding:10px 12px}
+ #modalBody:has(#limitPanel){margin-top:5px}
+ #modalBody:has(#limitPanel),#limitPanel{gap:6px;line-height:1.28}
+ #limitPanel .cutoffs{gap:4px}
+ #limitPanel .cutoff{min-height:36px}
+ .impulseProjection{padding:5px 8px}
+ #limitRelief{min-height:36px;padding:5px}
+}
+
+/* Плотная часть — текущий разгон. Светлый контур — один следующий импульс. */
+#driveRow .driveValues,#speedRow .driveValues{
+ display:inline-flex;align-items:center;white-space:nowrap;line-height:1.15;
+ font-family:Consolas,monospace;font-variant-numeric:tabular-nums
+}
+#driveTrack{
+ position:relative;display:block;flex:1 1 0;min-width:0;height:6px;overflow:hidden;
+ border-radius:3px;background:#243648;margin:0 4px
+}
+#driveTrack i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0)}
+#driveNow{background:linear-gradient(90deg,#4fbfec,#8aedda)}
+#driveNext{background:#436273;border-right:2px solid #aff6ff}
+#boostCap{color:#a7bfd1;font-size:.93em;white-space:pre}
+#speedRow{flex-wrap:wrap;row-gap:2px}
+#ratePreview:not([hidden]){display:inline-flex;align-items:center;gap:4px;padding-left:.45em;color:#82e6cb}
+#ratePreview svg{width:1em;height:1em;flex:none}
+#ratePreview b{color:inherit}
+#ratePreview[data-effect=same]{color:#a9bfce}
+#ratePreview[data-effect=loss]{color:#ffae82}
+#run .training:has(#ratePreview[data-effect=loss]:not([hidden])) #driveNext{background:#805241;border-right-color:#ffb485}
+@container(max-width:325px){
+ #speedRow .driveValues{font-size:.92em}
+ #ratePreview:not([hidden]){gap:2px;padding-left:4px}
+ #driveTrack{margin:0}
+}
+@container(max-width:255px){
+ #speedRow .driveValues{flex-wrap:wrap;justify-content:center;max-width:100%;row-gap:2px}
+ #boostCap{font-size:.85em}
+}
+@container(max-width:203px){
+ #driveTrack{width:85%;max-width:104px;flex:none;height:4px}
+ #speedRow .driveValues{flex-direction:column}
+ #ratePreview:not([hidden]){padding-left:0}
+}
+@container(max-width:155px){
+ #boostCap{display:none}
+}
+@media(max-height:650px){
+ @container(204px <= width <= 295px){
+  #activities #run .training .row:first-child{flex-direction:row;align-items:center;gap:3px}
+  #activities #workName,#activities #percentage{font-size:clamp(12px,6cqw,14px)}
+  #activities #run #rhythm .row{min-height:0}
+  #activities #run #shortHint{min-height:0}
+  #activities #run{gap:5px}
+  #activities #activityBody:has(#run:not([hidden])){padding-block:7px}
+  #activities #run .stats{font-size:12px}
+  #activities #run .summary{min-height:21px}
+ }
+}
+@media(max-height:615px) and (max-width:560px){
+ #activities:has(#run:not([hidden]))>header{display:none}
+}

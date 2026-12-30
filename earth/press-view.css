@@ -1,0 +1,155 @@
+/* Публикация и прогноз используют один снимок характеристик. */
+#options:has(.wireStory,.lensPlan,.lensResult,.pressOptic){
+ width:min(678px,96vw);max-width:96vw;padding:clamp(14px,2.7vw,24px);max-height:95dvh;overscroll-behavior:contain
+}
+#options:has(.wireStory.pressAlert){width:min(520px,94vw)}
+#options:has(.wireStory,.lensPlan,.lensResult,.pressOptic) #modalName{font:600 17px/1.26 'Segoe UI',sans-serif;letter-spacing:.025em}
+#modalBody:has(.wireStory,.lensPlan,.lensResult,.pressOptic){margin-top:7px;gap:12px}
+#modalBody .wireStory{gap:10px;display:grid;grid-template-columns:minmax(0,1fr)}
+#modalBody .pressPanorama{display:block;width:100%;height:clamp(75px,13.4dvh,112px);border:1px solid #6f9cc440;border-radius:7px;overflow:hidden}
+#modalBody .wireMeta{padding:3px 0 0;border:0}
+#modalBody .wireStory h3{line-height:1.04}
+#modalBody .wireText{line-height:1.4}
+#modalBody .wireBudget{padding:6px 0;justify-content:flex-start;column-gap:0;color:#d4e4f4}
+.wireBudget span+span{margin-left:14px;padding-left:14px;border-left:1px solid #6584a455}
+.pressChoices,.lensResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#modalBody .pressOption,.lensResults>section{
+ min-width:0;align-content:start;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-radius:9px;
+ text-align:left;padding:12px;border:1px solid #7ba1c95c;background:linear-gradient(140deg,#192f45cc,#0a192aaf);
+}
+#modalBody .pressOption strong,.lensResults strong{font-weight:600;line-height:1.23}
+#modalBody .pressOption .pressPrice{font-size:13px;font-weight:600;color:#afdefb}
+#modalBody .pressOption:enabled:hover,#modalBody .pressOption:focus-visible{background:#1b364c;border-color:var(--ink)}
+#modalBody .pressOption small,.lensResults small{font-size:12px;line-height:1.3}
+#modalBody .pressLocked{color:#ffd2af}
+#modalBody .pressOption:disabled{opacity:.68}
+#modalBody .pressImpact{--bar:#a1bbd1;display:grid;gap:4px;font-size:13px;line-height:1.24;font-variant-numeric:tabular-nums}
+#modalBody .pressImpact:is([data-state="good"],[data-state="drop"]){--bar:#70e7c2}
+#modalBody .pressImpact:is([data-state="risk"],[data-state="critical"]){--bar:#ffa188}
+#modalBody .pressImpact[data-state="orbit"]{--bar:#78dcfc}
+#modalBody .pressImpact[data-state="rise"]{--bar:#ffd59c}
+#modalBody .pressImpact .impactRow{display:flex;align-items:baseline;gap:2px 6px;justify-content:space-between;font-size:13px;flex-wrap:wrap}
+#modalBody .impactRow>span{font-size:inherit;color:#adc4d9}
+#modalBody .impactRow>b{font-weight:600;color:#e3f0fa}
+#modalBody .impactRow:first-child>b{color:var(--bar)}
+.impactScale{height:5px;border-radius:3px;display:flex;position:relative;background:#35495c;margin:1px 0 3px}
+.impactScale i{height:100%;border-radius:1px}
+.impactScale i:first-child{width:var(--level);background:#8aa7be}
+.impactScale i+i{width:var(--change);background:var(--bar);box-shadow:0 0 8px color-mix(in srgb,var(--bar) 40%,transparent)}
+.impactScale:after{content:'';position:absolute;inset:-1px 0;background:linear-gradient(to right,transparent 40%,#f2f8ffae 40% calc(40% + 1px),transparent calc(40% + 1px) 70%,#f2f8ffae 70% calc(70% + 1px),transparent calc(70% + 1px) 90%,#f2f8ffae 90% calc(90% + 1px),transparent calc(90% + 1px))}
+#modalBody .pressImpact .impactNote{display:block;color:var(--bar);font-size:13px;line-height:1.32;margin-top:3px}
+#modalBody .pressOption:has([data-state="risk"],[data-state="critical"]){border-color:#b7725b;background:linear-gradient(145deg,#43242391,#171526)}
+#modalBody .pressOption:has([data-state="risk"],[data-state="critical"]):is(:hover,:focus-visible){border-color:#ffc1a8;background:#3c2929}
+#pressLens{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:13px;padding:8px 14px;border-radius:8px;border:1px solid #6896c775;background:linear-gradient(105deg,#16304b,#182036);color:#e0edff}
+#pressLens:enabled:is(:hover,:focus-visible){border-color:#a2d4ff;background:#1a3352}
+#pressLens:disabled{opacity:.64}
+#pressLens svg{width:29px;height:29px;color:#90d3ff}
+#pressLens span{display:grid;gap:2px;line-height:1.3;font-size:14px}
+#modalBody #pressLens small{color:#b4cfed}
+#pressLens i{font:26px/1 system-ui;color:#b8d7f0}
+.wireFooter,.lensActions{display:flex;align-items:center;gap:14px}
+.wireFooter .minor{flex:none;padding-inline:14px;margin-left:auto;width:auto}
+.wireFooter .minor:only-child{width:100%}
+#modalBody .wireFooter small{font-size:12px;line-height:1.36}
+#modalBody .wireResult{padding:9px 0 0;font-weight:600;line-height:1.3}
+.pressReceipt{padding:13px;border:1px solid #6187aa57;background:#112235ac;display:grid;gap:8px;border-radius:9px}
+.pressReceipt>b{font-size:14px;color:#d9eefb}
+.pressCosts{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:#bdd8ef}
+.pressReceipt .impactScale{height:6px}
+#dock #controls.pressWaiting{position:relative;color:#ffd69a}
+#controls.pressWaiting:after{content:'';position:absolute;right:5px;top:3px;background:#ffca81;width:6px;height:6px;border-radius:50%;box-shadow:0 0 8px #fbb15b}
+#options #pressReturn{color:#ffdcab;border-color:#c99553aa;background:#322417}
+.lensPlan,.lensResult,.pressOptic{display:grid;gap:13px;min-width:0}
+.lensPlan p,.lensResult p,.pressOptic p{line-height:1.48}
+.lensResults>section:first-child strong{color:#7bdfc5}
+.lensResults>section:last-child strong{color:#ffb397}
+#modalBody .lensActions button{flex:1;width:auto}
+#options:has(.pressOptic){width:min(506px,96vw)}
+#modalBody .pressOptic #field{padding:9px;gap:6px}
+#modalBody .pressOptic .opticBoard{width:min(100%,max(215px,100dvh - 336px),402px);margin:auto}
+#modalBody .pressOptic .opticTools button{min-height:36px;font-size:13px}
+#lensAbort{padding:8px}
+@media (prefers-reduced-motion:no-preference){
+ .pressComet{animation:pressComet 18s ease-out both}
+ .pressReflections{animation:pressWater 3s ease-in-out infinite alternate}
+ .pressSnow{animation:pressFall 9s linear infinite}
+}
+@keyframes pressComet{to{transform:translate(-9px,2px)}}
+@keyframes pressWater{to{opacity:.64}}
+@keyframes pressFall{0%{opacity:0}14%,86%{opacity:1}100%{opacity:0;transform:translate(6px,14px)}}
+@media(max-height:750px),(max-width:570px){
+ #modalBody .wireStory,#modalBody:has(.wireStory){gap:8px}
+ #options:has(.wireStory,.lensResult,.lensPlan){padding:12px 15px}
+ #modalBody .wireText{font-size:14px}
+ #modalBody .pressPanorama{height:75px}
+ #modalBody .wireStory h3{font-size:24px}
+ #modalBody .pressOption,.lensResults>section{padding:9px 11px;gap:4px;font-size:14px}
+ #modalBody .pressImpact{gap:3px}
+ #options:has(.pressOptic){padding:10px}
+ .pressOptic{gap:7px}
+ #modalBody .pressOptic #field{padding:7px;gap:4px}
+ #modalBody .pressOptic .opticBoard{width:min(100%,max(205px,100dvh - 308px))}
+ #modalBody .pressOptic p{font-size:13px}
+}
+@media(max-width:540px){
+ .pressChoices,.lensResults{grid-template-columns:minmax(0,1fr);gap:7px}
+ .wireFooter,.lensActions{gap:8px}
+ #modalBody .wireFooter small{font-size:11px}
+ #modalBody .wireFooter button{font-size:12px;padding:6px 8px}
+ #modalBody .pressOption strong{font-size:15px}
+ #modalBody .wireBudget{font-size:12px;justify-content:space-around}
+ .wireBudget span+span{padding-left:6px;margin-left:4px}
+ #pressLens{padding:8px;gap:9px}
+ #pressLens svg{width:24px;height:24px}
+ .lensPlan,.lensResult{gap:9px}
+ #modalBody .lensPlan p{font-size:14px}
+ #modalBody .pressOptic .opticBoard{width:min(100%,100dvh - 297px)}
+}
+@media(max-height:585px){
+ #modalBody .pressPanorama{height:60px}
+}
+@media(max-height:780px) and (max-width:540px){
+ #options:has(.wireStory){padding:8px 11px;max-height:97dvh}
+ #modalBody:has(.wireStory),#modalBody .wireStory{gap:6px;margin-top:0}
+ #modalBody .wireMeta{padding:0;font-size:11px}
+ #modalBody .wireStory h3{font-size:21px}
+ #modalBody .wireText{font-size:13px;line-height:1.32}
+ #modalBody .wireBudget{padding:3px 0}
+ #modalBody .pressOption{grid-template-columns:1fr auto;align-items:start;padding:7px;gap:3px 5px}
+ #modalBody .pressOption strong{font-size:13px}
+ #modalBody .pressOption .pressPrice{font-size:12px}
+ #modalBody .pressOption>small,#modalBody .pressLocked,#modalBody .pressImpact{grid-column:1/-1}
+ #modalBody .pressOption>small,#modalBody .pressImpact .impactNote,#modalBody .pressImpact .impactRow{font-size:12px;margin:0}
+ #modalBody .pressImpact{gap:2px}
+ #pressLens{padding:5px 8px}
+ #pressLens span{font-size:13px}
+ #modalBody .wireStory>.pressPanorama{height:clamp(50px,9dvh,69px)}
+}
+@media(max-height:610px) and (max-width:540px){
+ #modalBody .wireStory,#modalBody:has(.wireStory){gap:4px}
+ #modalBody .pressOption{padding:6px;gap:3px}
+ #modalBody .pressOption .impactScale{height:4px;margin:1px 0}
+ #modalBody .wireStory h3{font-size:20px}
+ #modalBody .wireStory>.pressPanorama{height:42px}
+ #options:has(.wireStory){padding-block:5px}
+ .pressChoices{gap:4px}
+}
+@media(max-height:455px) and (min-width:500px){
+ #modalBody .wireStory>.pressPanorama{display:none}
+ #options:has(.pressOptic){width:min(660px,98vw);max-height:99dvh;padding:7px 10px}
+ #options:has(.pressOptic) #modalName{font-size:14px}
+ #modalBody:has(.pressOptic){margin-top:3px}
+ .pressOptic{grid-template-columns:1fr 47%;align-items:center;gap:6px 12px}
+ .pressOptic>p{grid-area:1/2;font-size:12px}
+ .pressOptic #field.opticField{display:contents}
+ .pressOptic .opticBoard{grid-area:1/1/6/2}
+ #modalBody .pressOptic #field .opticBoard{width:min(100%,100dvh - 60px)}
+ .pressOptic .puzzleTop{grid-area:2/2}
+ .pressOptic .clockLine{grid-area:3/2}
+ .pressOptic .opticTools{grid-area:4/2}
+ .pressOptic .puzzleNote{grid-area:5/2}
+ .pressOptic #lensAbort{grid-area:6/2}
+ #modalBody .pressOptic #field .opticBoard{grid-row-end:7}
+ #modalBody .pressOptic .opticTools button{min-height:30px;font-size:11px}
+ #modalBody .pressOptic #lensAbort{font-size:12px;padding:5px}
+}

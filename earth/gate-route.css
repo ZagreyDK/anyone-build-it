@@ -1,0 +1,130 @@
+#test #gateMilestone{gap:7px;min-width:0}
+.grHead,.grLead,.grCost>div:first-child,.grStats span{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.grHead span{font-size:13px;font-variant-numeric:tabular-nums;color:#c5dcea}
+.grStatus{font-size:14px;line-height:1.32;color:#b9cede}
+.grStatus.grReady{color:#8ce4c5}
+.grStatus.grActive{color:#8ed8fa}
+.grMeter{height:3px;overflow:hidden;border-radius:4px;background:#264257}
+.grMeter i{display:block;width:100%;height:100%;transform-origin:0 50%;background:#7fd5f3}
+.grLinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+#test .grLinks .minor{font-size:13px;flex:1 1 124px;padding:7px 3px;min-height:38px;white-space:normal;line-height:1.25}
+#test .grLinks #openGateRoute{display:flex;align-items:center;justify-content:center;gap:5px;color:#91dcff;background:#142f46;border-color:#427393}
+#openGateRoute svg{width:16px;height:16px}
+#test .grLinks #openGateRoute:hover,#test .grLinks #openGateRoute.kept{color:#90e7d2;border-color:#4c9c96;background:#163b3e}
+#options:has(#gateRoute){width:min(725px,96vw);max-width:96vw;max-height:96dvh;padding:17px 19px;scrollbar-width:thin;--accent:#8ad9ff}
+#options:has(#gateRoute) #modalName{font-size:20px}
+#modalBody:has(#gateRoute){margin-top:11px;grid-template-columns:minmax(0,1fr)}
+#gateRoute{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;color:#c0d3e6;font:14px/1.35 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.grChoices,.grList,.grSummary,#grResult,.grCost,.grStats{display:grid;align-content:start;min-width:0;gap:9px}
+.grLead{color:#95dafe;font-size:15px}
+.grLead span{font-size:13px;color:#a7c3d6}
+.grRule{min-height:2.7em}
+.grList{gap:5px}
+.grList button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;min-height:41px;padding:7px 10px;background:#102234;border:1px solid #2c435a;border-radius:6px;font-size:14px;line-height:1.18}
+.grFirst .grList button{min-height:51px}
+.grList button:enabled:hover,.grList button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,#0a1a28)}
+.grList button:disabled{opacity:.52}
+.grList button i,.grTrail i{display:grid;place-items:center;box-sizing:border-box;width:20px;height:20px;border-radius:50%;font:600 12px/1 "Segoe UI",sans-serif;border:1px solid var(--ink);color:var(--ink);background:#102030;position:relative}
+.grList button i:empty:after{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%}
+.grList button[aria-pressed=true] i{background:var(--ink);color:#082031}
+.grList b,.grTrail b{display:flex;align-items:center;gap:4px;font-size:13px;color:#f5d399}
+#gateRoute svg{width:14px;height:14px}
+.grSummary{border-left:1px solid #294258;padding-left:17px}
+.grExplain,.grWarn{border-left:2px solid var(--ink,#84cff4);background:#86d3ff0a;padding:8px 10px}
+.grExplain b{color:var(--ink)}
+.grWarn{color:#ffb69e;--ink:#ff9173}
+.grTrail{list-style:none;padding:0 4px;margin:0;max-height:min(253px,33dvh);overflow-y:auto;scrollbar-width:thin}
+.grTrail li{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding-block:4px}
+.grTrail li:not(:last-child):before{content:"";position:absolute;left:9.5px;top:50%;height:100%;border-left:1px solid #476477}
+.grTrail span{color:var(--ink)}
+#grStepsToggle{display:none}
+@media(max-width:529px) and (max-height:760px),(max-height:460px){
+ #grStepsToggle{display:flex;align-items:center;justify-content:space-between;min-height:28px;padding:4px 7px;border:1px solid #39576b;border-radius:6px;color:#99d9ff}
+ #grStepsToggle:after{content:'＋'}
+ #grStepsToggle[aria-expanded=true]:after{content:'−'}
+ #grStepsToggle[aria-expanded=false]+.grTrail{display:none}
+}
+.grCost{background:#07141e85;border:1px solid #233d52;border-radius:8px;gap:6px;padding:10px 12px}
+.grCost b{color:#eaf6ff;font-weight:600}
+.grCost .grMeter i{background:#88e6c6}
+.grMore{color:#ffd091}
+.grEnough{color:#87e9cd}
+.grStats{font-size:13px;gap:3px;border-top:1px solid #274257;margin-top:2px;padding-top:6px}
+.grStats span{color:#aabed2}
+.grFoot{font-size:12px;color:#a9c2d7;line-height:1.3}
+.grActions{display:flex;gap:7px}
+#gateRoute .action,#gateRoute .minor{min-height:41px;font-size:15px;padding:6px 12px}
+#gateRoute .action{flex:1}
+#gateRoute #grReorder{font-size:13px;line-height:1.25;color:#93ebd4;background:#123333;border-color:#4b867d}
+@media(min-width:660px) and (max-height:600px){
+ #options:has(#gateRoute){padding:10px 13px}
+ #modalBody:has(#gateRoute){margin-top:5px}
+ .grList button,.grFirst .grList button{min-height:31px;padding-block:4px}
+ .grTrail{max-height:20dvh}
+}
+@media(max-width:659px) and (min-height:461px),(max-width:529px){
+ #options:has(#gateRoute){width:min(438px,96vw);padding:11px 13px}
+ #options:has(#gateRoute) #modalName{font-size:18px}
+ #modalBody:has(#gateRoute){margin-top:6px}
+ #gateRoute{grid-template-columns:minmax(0,1fr);gap:8px;font-size:13px}
+ .grLead{font-size:14px}
+ .grRule{min-height:0}
+ .grList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grList button,.grFirst .grList button{gap:5px;min-height:43px;padding:4px 6px;font-size:12px}
+ .grFirst .grList{grid-template-columns:1fr}
+ .grFirst .grList button{font-size:14px;min-height:38px}
+ .grList button i{width:16px;height:16px;font-size:11px}
+ .grList b,.grTrail b{gap:1px;font-size:12px}
+ #gateRoute svg{width:12px;height:12px}
+ .grSummary{border:0;padding:0}
+ .grChoices,.grSummary,#grResult{gap:7px}
+ .grTrail{max-height:146px}
+ .grTrail li{padding-block:2px}
+ .grExplain,.grWarn,.grCost{padding:7px 9px}
+ .grCost,.grStats{gap:3px}
+ .grFoot{font-size:11px}
+}
+@media(max-width:365px) and (min-height:461px),(max-height:660px) and (max-width:529px){
+ #options:has(#gateRoute){padding:7px 9px}
+ #gateRoute{line-height:1.22;font-size:12px}
+ .grList button,.grFirst .grList button{font-size:11px;padding:3px 4px;min-height:34px}
+ .grFirst .grList button{font-size:13px}
+ .grTrail{max-height:72px}
+ .grList button{gap:3px}
+ .grList b{font-size:11px}
+ .grList button span{overflow-wrap:anywhere}
+ .grStats{font-size:12px}
+ .grExplain,.grCost{padding:5px 7px}
+ .grChoices,.grSummary,#grResult{gap:5px}
+ #gateRoute .minor,#gateRoute .action{min-height:35px;font-size:13px}
+}
+@media(min-width:530px) and (max-height:460px){
+ #options:has(#gateRoute){padding:6px 9px;width:min(763px,98vw)}
+ #options:has(#gateRoute) #modalName{font-size:17px}
+ #modalBody:has(#gateRoute){margin-top:3px}
+ #gateRoute{font-size:12px;line-height:1.24;gap:10px}
+ .grList{max-height:calc(96dvh - 112px);overflow-y:auto;scrollbar-width:thin}
+ .grList button,.grFirst .grList button{min-height:34px;padding:4px 6px;font-size:13px;gap:7px}
+ .grLead{font-size:13px}
+ .grSummary{padding-left:9px}
+ .grChoices,.grSummary,#grResult{gap:5px}
+ .grCost{gap:3px;padding:5px 8px}
+ .grStats{font-size:11px;gap:1px;padding-top:3px}
+ .grExplain,.grWarn{padding:4px 7px}
+ .grRule{min-height:0}
+ .grTrail{max-height:calc(96dvh - 252px)}
+ .grTrail li{padding-block:1px}
+ #gateRoute .minor,#gateRoute .action{font-size:13px;min-height:34px;padding:4px}
+ .grFoot{font-size:11px}
+}
+@media(max-height:610px) and (max-width:529px){
+ #gateRoute.grMany:has(#grReorder) .grList{gap:3px}
+ #gateRoute.grMany:has(#grReorder) .grList button{min-height:32px}
+}
+@media(max-height:350px) and (min-width:530px){
+ #gateRoute.grMany .grList{max-height:none;gap:3px}
+ #gateRoute.grMany .grList button{min-height:24px;padding:2px 6px;font-size:12px}
+ #gateRoute.grMany .grList i{height:16px;width:16px;font-size:11px}
+ #gateRoute.grMany #grResult{max-height:calc(96dvh - 106px);overflow-y:auto;scrollbar-width:thin}
+ #gateRoute.grMany .grTrail{max-height:unset}
+}

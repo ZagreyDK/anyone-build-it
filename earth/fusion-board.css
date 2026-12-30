@@ -1,0 +1,66 @@
+/* Число остаётся в центре, длина дуги показывает путь от 1 до 32. */
+#field.fusionField{
+ background:radial-gradient(ellipse at 50% 32%,#142c3d,#09131e 78%);
+ padding:11px;gap:8px;
+}
+#field.fusionField .fusionBoard{width:min(100%,40vh,308px);container-type:inline-size}
+#field .fusionBoard button[data-value]{
+ position:relative;cursor:pointer;background:#0d1d2b;
+ color:#7dd5ff;--arc:60deg;
+ border:1px solid #28485f;border-radius:12%;
+ -webkit-tap-highlight-color:transparent;transition:none;transform:none;
+}
+#field .fusionBoard button[data-value="0"]{background:#09141ebb;border-color:#1c3143;cursor:default}
+#field .fusionBoard button[data-value="0"] span{width:3px;height:3px;background:#233e51;border-radius:50%}
+#field .fusionBoard button[data-value="2"]{color:#69edd5;--arc:120deg}
+#field .fusionBoard button[data-value="4"]{color:#c6a9ff;--arc:180deg}
+#field .fusionBoard button[data-value="8"]{color:#ffb68f;--arc:240deg}
+#field .fusionBoard button[data-value="16"]{color:#ffd070;--arc:300deg}
+#field .fusionBoard button[data-value="32"]{color:#c4fff2;--arc:360deg}
+#field .fusionBoard button:not(:disabled) span{
+ position:relative;display:grid;place-items:center;
+ width:82%;aspect-ratio:1;border-radius:50%;font:600 clamp(14px,7cqw,22px)/1 "Segoe UI",sans-serif;
+ background:radial-gradient(circle,color-mix(in srgb,currentColor 16%,transparent),transparent 82%);
+ text-shadow:0 0 12px color-mix(in srgb,currentColor 35%,transparent);pointer-events:none;
+}
+#field .fusionBoard button:not(:disabled) span:before{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(currentColor var(--arc),color-mix(in srgb,currentColor 20%,transparent) 0);
+ mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),black calc(100% - 1.65px));
+}
+#field .fusionBoard button.selected{outline:2px solid #e6f4ff;outline-offset:-2px;background:#223649}
+#field .fusionBoard button.match{border:1.5px dashed currentColor;box-shadow:inset 0 0 14px color-mix(in srgb,currentColor 22%,transparent)}
+#field .fusionBoard button.proposed{border:2px solid #ffd178;outline:none;box-shadow:inset 0 0 15px #f4ba4838}
+#field .fusionBoard button:focus-visible,#field .fusionTools button:focus-visible{outline:2px solid white;outline-offset:0}
+#field .fusionArrow{
+ position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--turn));
+ width:10%;color:#0a1a28;aspect-ratio:1;border-radius:50%;background:#ffcf77;box-shadow:0 0 0 2px #0e1f2c;
+}
+#field .fusionArrow svg{width:100%;display:block}
+#field.fusionField .puzzleNote{display:grid;place-items:center;text-align:center;min-height:2.7em;color:#bbd1e4}
+#field.fusionField.blocked .puzzleNote{color:#ffb585}
+#field.fusionField.blocked{border-color:#9c634b}
+#field .fusionTools{display:flex;gap:6px;min-width:0}
+#field .fusionTools button{
+ flex:1;border:1px solid #3c5971;padding:5px 2px;background:#14273a;border-radius:6px;
+ color:#c6def2;touch-action:manipulation;cursor:pointer;min-height:39px;font:500 14px/1.15 "Segoe UI",sans-serif;
+}
+#field .fusionTools button:disabled{opacity:.52;cursor:default}
+#field .fusionTools button.hintFusion:enabled{color:#ffda90;border-color:#946f42;background:#332a21}
+#field.blocked .fusionTools .undoFusion,#field .fusionTools .rewindFusion{border-color:#ab6b49;color:#ffbe97}
+#field .fusionTools button:enabled:hover{filter:brightness(1.23)}
+@media(max-height:700px),(max-width:390px){
+ #field.fusionField{padding:7px;gap:5px}
+ #field .fusionTools button{font-size:13px}
+ #field.fusionField .puzzleNote{font-size:12px}
+}
+@media(max-height:560px) and (min-width:480px){
+ .challenge #test:has(.fusionField){gap:4px}
+ .challenge #test:has(.fusionField)>h2{display:none}
+ .challenge #test:has(.fusionField)>p{font-size:12px;line-height:1.2;margin:0}
+ .challenge #field.fusionField{grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;align-items:center}
+ .challenge #field.fusionField .fusionBoard{grid-column:1;grid-row:1/5;width:min(100%,58vh)}
+ .challenge #field.fusionField .fusionTools{flex-direction:column;gap:4px}
+ .challenge #field.fusionField .fusionTools button{min-height:33px}
+ .challenge #field.fusionField .puzzleTop,.challenge #field.fusionField .puzzleTop b{font-size:12px}
+}

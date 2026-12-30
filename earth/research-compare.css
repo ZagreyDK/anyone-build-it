@@ -1,0 +1,128 @@
+#race .raceActions{display:flex;gap:6px;flex-wrap:wrap}
+#race .raceActions button{flex:1 1 124px;padding:7px 3px;font-size:14px;min-height:37px;display:flex;align-items:center;justify-content:center;gap:6px;color:#a9def7}
+#compareResearch svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round}
+#options:has(.researchCompare){width:min(780px,96vw);padding:18px 22px;max-height:96dvh;scrollbar-width:thin}
+#options:has(.researchCompare) #modalBody{grid-template-columns:minmax(0,1fr)}
+.researchCompare{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font:14px/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#c5d6e8}
+.researchCompare button{min-width:0;cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;border:1px solid transparent;border-radius:6px}
+.researchCompare button:enabled:hover{background:#193149}
+.researchCompare :is(button,select):focus-visible{outline:2px solid #d6f4ff;outline-offset:1px}
+.researchCompare button:disabled{cursor:default}
+.compareOpp,.compareTotals{display:flex;align-items:stretch;gap:5px;text-align:center}
+.compareOpp button{flex:1;background:#0b1725;border-color:#263e51;height:38px;font-weight:600}
+.compareOpp button[aria-pressed=true]{color:var(--lab);border-color:color-mix(in srgb,var(--lab) 60%,#263849);background:color-mix(in srgb,var(--lab) 12%,#081621)}
+.compareTotals{padding:0 6px;align-items:center}
+.compareTotals>*{flex:1;white-space:nowrap}
+#aheadTotal{color:var(--mine)}
+#gapNext{color:var(--theirs);min-height:35px;border-color:#314658;background:#0c1a28}
+#gapNext:disabled{border-color:transparent;background:transparent}
+#gapNext:enabled:hover{border-color:var(--theirs)}
+.researchGrid{display:grid;gap:16px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.researchMap,.researchItems{min-width:0;display:flex;flex-direction:column;gap:6px}
+.researchMap{padding-right:14px;border-right:1px solid #344d626e}
+.compareHead,.branchCompare{display:grid;align-items:center;text-align:center;grid-template-columns:1fr 1.24fr 1fr;padding-inline:5px}
+.compareHead{font-size:13px;font-weight:500;min-height:24px;color:#adbed1}
+.researchCompare b{font-weight:600}
+.researchCompare b:first-of-type{color:var(--mine)}
+.researchCompare b:last-of-type{color:var(--theirs)}
+#compareBranches,#compareSkills{display:grid;gap:3px}
+#compareBranches{flex:1;grid-template-rows:repeat(10,1fr)}
+.researchCompare .branchCompare{min-height:35px;font-size:13px}
+#compareBranches button[aria-pressed=true],#compareSkills button[aria-pressed=true]{color:#eaf7ff;background:#18364b;border-color:#5087ac}
+.compareMarks{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.compareMarks.mine{color:var(--mine)}
+.compareMarks.theirs{color:var(--theirs)}
+.compareMarks i{display:block;height:10px;background:currentColor;border-radius:2px}
+.compareMarks i[data-depth="0"]{background:#192c3d;box-shadow:inset 0 0 0 1px #3a5267}
+.compareMarks i[data-depth="2"]{background:linear-gradient(currentColor 42%,transparent 42% 58%,currentColor 58%)}
+.compareMarks i[data-depth="3"]{background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 4px)}
+.techColumns{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 13% 29%;text-align:center;padding:0 7px}
+.techColumns span{text-align:left}
+#branchLabel{font-weight:600;color:#dfeafa}
+#branchSelect{display:none}
+#compareSkills button{min-height:37px;background:#a4d5ff06;border-color:#24405973}
+#compareSkills button:hover{background:#143149}
+#compareInfo{display:flex;flex-direction:column;gap:6px;background:#081521b0;padding:11px 12px;border:1px solid #28465a;border-radius:8px;margin-top:auto;min-height:144px}
+#compareInfo strong{font-size:15px;color:#eef8ff}
+#modalBody #compareInfo p{margin:0;font:14px/1.4 "Segoe UI",sans-serif;color:#c2d5e5}
+.priceLine{display:flex;gap:4px 8px;align-items:center;justify-content:space-between;font-size:13px;color:#abc6dc;margin-top:auto;flex-wrap:wrap}
+.priceLine .affordable{color:#7aebc8}
+#compareOpen{font-weight:600;color:#b1e6ff;border-color:#447499;background:#113348;min-height:40px}
+#compareOpen:hover{background:#1b445c}
+#rivalGoal{border-color:#344d63;font-size:14px;color:#b3cde3;min-height:36px}
+@media(max-width:720px),(max-height:575px){
+ #options:has(.researchCompare){width:min(464px,96vw);padding:12px}
+ #options:has(.researchCompare) h2{font-size:18px}
+ #options:has(.researchCompare) #modalBody{margin-top:5px}
+ .researchGrid{grid-template-columns:minmax(0,1fr)}
+ .researchMap{display:none}
+ #branchSelect{display:block;min-width:0;padding:6px 8px;font:14px "Segoe UI",sans-serif;background:#0e1e2d;border:1px solid #3b5f7c;border-radius:6px;color:#d5efff}
+ .researchCompare{gap:7px}
+ .researchCompare,.researchCompare button,#rivalGoal{font-size:13px}
+ .compareOpp button{padding:0 2px}
+ .compareTotals{padding:0}
+ #compareInfo{min-height:126px}
+ .researchItems{gap:4px}
+ .techColumns{grid-template-columns:minmax(0,1fr) 12% max(31%,82px)}
+}
+@media(max-width:365px),(max-height:660px){
+ #options:has(.researchCompare){padding:8px 10px}
+ .researchCompare,.researchCompare button,.compareHead,#rivalGoal{font-size:12px}
+ #compareSkills button,.compareOpp button,#gapNext,#rivalGoal{padding:2px;min-height:31px;height:auto}
+ #compareInfo{min-height:112px;padding:8px;gap:4px}
+ #modalBody #compareInfo p,.priceLine{font-size:12px}
+ #compareOpen{min-height:33px}
+ #branchSelect{padding:5px}
+ .researchCompare{gap:4px}
+}
+@media(min-width:540px) and (max-height:575px){
+ #options:has(.researchCompare){width:min(720px,98vw);padding:7px 10px}
+ .researchCompare{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 10px}
+ .compareOpp,.compareTotals{grid-column:1/3}
+ .researchGrid,.researchItems{display:contents}
+ .researchItems .compareHead{grid-column:1;grid-row:3;pointer-events:none;align-self:start;min-height:29px;font-size:12px}
+ #branchLabel{visibility:hidden}
+ .researchItems .foeName{font-size:0}
+ .researchItems .foeName:before{content:"ИИ";font-size:12px}
+ #branchSelect{grid-column:1;grid-row:3;max-width:70%;align-self:start}
+ #compareSkills button{min-height:29px}
+ #compareInfo strong{font-size:13px}
+ #modalBody #compareInfo p{font-size:12px;line-height:1.24}
+ #compareInfo{padding:6px;gap:4px}
+ .priceLine{font-size:12px;gap:0 6px}
+ .compareHead.techColumns{padding-inline:1px}
+ #compareSkills{grid-column:1;grid-row:4/7}
+ .techColumns{grid-template-columns:minmax(0,1fr) 14% 14%}
+ #compareInfo{grid-column:2;grid-row:3/5;min-height:0;margin:0}
+ #compareOpen{grid-column:2;grid-row:5}
+ #rivalGoal{grid-column:2;grid-row:6}
+ #rivalGoal,#compareOpen{min-height:29px;padding:3px}
+ #options:has(.researchCompare)>.row{position:absolute;right:9px;top:8px}
+ #options:has(.researchCompare) #modalName{position:absolute;clip-path:inset(100%);overflow:hidden;width:1px;height:1px}
+ #options:has(.researchCompare) #modalBody{margin-top:0}
+ .compareOpp{padding-right:36px}
+}
+@media(max-width:365px) and (min-height:520px){
+ .researchItems .compareHead{min-height:20px}
+ #compareInfo{padding-block:5px}
+ #modalBody #compareInfo p{line-height:1.25}
+ #compareInfo strong{font-size:14px}
+ .priceLine{line-height:1.15;gap:1px 5px}
+ #rivalGoal{padding:3px 1px}
+}
+@media(min-width:721px) and (min-height:576px) and (max-height:690px){
+ #options:has(.researchCompare){padding:9px 16px}
+ #options:has(.researchCompare) #modalBody{margin-top:4px}
+ .researchCompare{gap:6px}
+ .researchCompare .branchCompare{min-height:30px}
+ #compareSkills button{min-height:31px}
+ #compareInfo{min-height:118px;padding:8px}
+ #modalBody #compareInfo p{font-size:13px}
+ #compareOpen,#rivalGoal,.compareOpp button{min-height:33px;height:auto}
+}
+@media(min-width:721px) and (max-width:800px){
+ .researchGrid{grid-template-columns:1fr 1.15fr;gap:10px}
+ .compareHead,.branchCompare{grid-template-columns:1fr 1.4fr 1fr}
+ .researchMap .compareHead{font-size:12px}
+ .techColumns{grid-template-columns:minmax(0,1fr) 12% max(31%,82px)}
+}

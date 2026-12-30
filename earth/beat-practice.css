@@ -1,0 +1,87 @@
+/* Подсказка на ядре и репетиция используют одну сетку ударов. */
+#practiceAudio{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:11px;color:#99dfed}
+#practiceAudio span{font-size:20px;line-height:16px}
+#rhythm{display:block;width:100%;text-align:left;min-width:0}
+@container(min-width:261px){#rhythmHint{display:block}}
+#guideTag{color:#abd9f1;font-size:.92em;white-space:nowrap;font-weight:500;line-height:1.25}
+#rhythm:hover #guideTag,#rhythm:focus-visible #guideTag{color:#fcffff;text-decoration:underline}
+#rhythm .beatProgress{position:relative;display:block;overflow:visible}
+#rhythmFill{border-radius:4px}
+#rhythm .beatProgress:before,#rhythm .beatProgress:after{content:"";position:absolute;top:-2px;height:8px;width:3px;border-radius:4px;background:#d3fcff;box-shadow:0 0 7px #62dffa;z-index:1}
+#rhythm .beatProgress:before{left:var(--pulse-x,50%);transform:translateX(-50%)}
+#rhythm .beatProgress:after{right:var(--pulse-x,50%);transform:translateX(50%)}
+@container(max-width:335px){
+ #rhythm .row{gap:4px;flex-wrap:wrap}
+ #rhythm #guideTag{order:3}
+}
+@container(max-width:190px){
+ #rhythm{text-align:center}
+ #rhythm #guideTag{font-size:11px;line-height:1.12}
+ #rhythm .row{gap:1px;line-height:1.16;min-height:0}
+ #rhythm[data-state="idle"] #rhythmLabel{font-size:0}
+ #rhythm[data-state="idle"] #rhythmLabel:before{content:"112 BPM";font-size:12px}
+ #rhythm .beatProgress{margin:5px 0}
+ #rhythm #shortHint{font-size:11px;line-height:1.24}
+}
+#options:has(#beatStudio){--accent:#75e8cc;width:min(482px,95vw);max-height:96dvh;padding:18px 20px}
+#options:has(#beatStudio) #modalName{font-size:20px}
+#options:has(#beatStudio) #modalBody{margin-top:8px}
+#beatStudio,.studioMain,.studioStats{display:grid;align-content:start;min-width:0;gap:12px}
+#beatStudio{color:#c5d6e5;font:14px/1.38 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+#beatStudio button:focus-visible{outline:2px solid #d5faff;outline-offset:-3px}
+.studioMeta,.studioRead,.beatShift,.studioActions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.studioMeta{font-size:13px;color:#adc3d9}
+.studioMeta b,.beatShift b{color:#91d6ff;font-weight:600}
+.studioRead b{color:#86e9d1;font-weight:600}
+#practicePad{box-sizing:border-box;overflow:hidden;border:1px solid #77c8e855;background:radial-gradient(ellipse at 50% 40%,#11344d,#040f1c);border-radius:11px;display:grid;align-content:center;justify-items:center;position:relative;touch-action:none;user-select:none;cursor:pointer;width:100%;padding:0 0 11px}
+#practicePad svg{display:block;width:100%;height:auto;pointer-events:none;stroke:none}
+#practicePad[aria-disabled=true]{cursor:default}
+#practicePad:active:not([aria-disabled=true]){background:radial-gradient(ellipse at 50% 40%,#24536b,#051221)}
+#beatCue{color:#c7ecff;font-weight:600;line-height:1.3}
+#practicePad[data-grade=hit] #beatCue{color:#85f5ce}
+#practicePad[data-grade=miss] #beatCue{color:#ffc383}
+#practiceChart{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:stretch}
+#practiceChart>div:first-child{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#a6bdd0}
+#practiceChart>div:first-child span:nth-child(2){color:#84d7c1}
+#practiceMarks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:96px;border-radius:6px;background:linear-gradient(to bottom,transparent 49%,#56ebcd59 49% 51%,transparent 51%),linear-gradient(to bottom,#0a1828 25%,#113538 25% 75%,#0a1828 75%)}
+#practiceMarks i{position:relative;border-left:1px solid #ceecff13}
+#practiceMarks i:first-child{border:0}
+#practiceMarks i:after{content:"";position:absolute;left:50%;top:var(--y,50%);width:3px;height:3px;transform:translate(-50%,-50%);border-radius:50%;background:#a6dbd878}
+#practiceMarks i[class]:after{background:var(--mark);width:8px;height:8px;box-shadow:0 0 7px var(--mark),0 0 0 2px #071a25}
+#practiceMarks .hit{--mark:#86ffcf}
+#practiceMarks .miss{--mark:#ffb573}
+#practiceReport{color:#bdd2e5;font-size:14px;min-height:2.76em}
+.beatShift{padding-top:8px;border-top:1px solid #accde124;min-height:36px}
+#beatClear{color:#abddff;padding:3px 0 3px 10px}
+#beatClear:disabled{color:#8aa0b4;cursor:default}
+#beatApply{font-size:15px;min-height:39px}
+#beatExit{color:#9df2da;border-color:#65d5bf77;background:#143135}
+.studioActions button{flex:1}
+@media (max-width:400px),(max-height:690px){
+ #options:has(#beatStudio){padding:11px 13px}
+ #options:has(#beatStudio) #modalName{font-size:18px}
+ #beatStudio,.studioMain,.studioStats{gap:8px;font-size:13px}
+ #practiceChart{grid-template-columns:49px 1fr;gap:5px}
+ #practiceMarks{height:74px}
+ #practiceReport,.studioMeta{font-size:13px}
+ .studioActions button,#beatApply{padding:7px 4px;min-height:34px;font-size:13px}
+ #practicePad{padding-bottom:8px}
+ .beatShift{min-height:32px;padding-top:5px}
+}
+@media(max-height:570px){
+ #practicePad svg{max-height:106px}
+ #practiceMarks{height:65px}
+ #beatStudio,.studioMain,.studioStats{gap:7px}
+}
+@media(max-height:485px) and (min-width:540px){
+ #options:has(#beatStudio){width:min(95vw,795px);padding:10px 12px}
+ #beatStudio{grid-template-columns:1fr 1.06fr;gap:14px}
+ .studioMain,.studioStats{gap:6px}
+ #practiceReport,#beatStudio,.studioMeta{font-size:12px}
+ #practicePad svg{max-height:108px}
+ #practiceMarks{height:66px}
+ #practiceChart>div:first-child{font-size:11px}
+ #practicePad{padding-bottom:5px}
+ #beatApply,.studioActions button{padding:4px;min-height:30px}
+ .beatShift{min-height:24px;padding-top:2px}
+}

@@ -1,0 +1,181 @@
+/* Каждая лаборатория хранит одну независимую партию. */
+#labTop,#labActions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+#labTop small{font-size:13px;font-variant-numeric:tabular-nums;color:#9bb4c9}
+#labActions .action{margin:0}
+#sitePicker.hasRun #startGame{
+ width:auto;align-self:stretch;min-height:0;padding:7px 15px;font-size:14px;font-weight:500;
+ color:#bfd1e1;border:1px solid #90b8d44d;background:#81b2d707
+}
+#sitePicker.hasRun #startGame:hover{color:white;background:#20354a}
+#sitePicker.hasRun #startGame svg{display:none}
+#sitePicker #resumeSave{
+ width:auto;flex:1;background:var(--tone);border:0;color:#061722;
+ font-size:clamp(15px,1.1vw,19px);font-weight:600;min-height:46px;padding:8px
+}
+#sitePicker #resumeSave:hover{filter:brightness(1.09)}
+#sitePicker #resumeSave svg{width:17px}
+#sitePicker.hasGames{padding-block:clamp(14px,3.8vh,44px);gap:clamp(12px,2.4vh,32px)}
+.hasGames #siteList{gap:clamp(7px,1.1vh,14px)}
+.hasGames .lab-option{position:relative;min-height:clamp(55px,8.5vh,88px);padding-block:8px}
+.hasGames .lab-option:has(.labDay:not([hidden])) .difficulty{align-self:flex-start;margin-top:3px}
+.labDay{
+ position:absolute;right:clamp(10px,1.06vw,18px);bottom:10px;
+ color:var(--tone);font-weight:500;font-size:clamp(11px,.85vw,14px);line-height:1.2
+}
+.labDay:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;margin:0 6px 2px 0;background:var(--tone)}
+#labRecall{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:1px solid #8aadc636;padding-top:14px}
+#recallStage{font-size:clamp(17px,1.22vw,21px);line-height:1.25;color:var(--tone);font-weight:600}
+#recallRank{font-size:14px;color:#c7dcf2;flex-shrink:0}
+.recallProgress,.recallInfo{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;line-height:1.34;color:#b1c6dc}
+.recallProgress b,.recallInfo b{font-weight:600;color:#f1f8ff}
+.recallProgress b{color:var(--tone);text-align:right;min-width:34px}
+.recallTrack{flex:1;align-self:center;background:#284058;height:5px;border-radius:5px}
+#recallBar{display:block;background:var(--tone);border-radius:5px;height:100%;box-shadow:0 0 9px color-mix(in srgb,var(--tone) 35%,transparent)}
+.recallInfo{font-size:13px;border-bottom:1px solid #617d9430;padding-bottom:11px}
+.recallInfo span{white-space:nowrap}
+.recallInfo span{border-left:1px solid #738aa94a;padding-left:clamp(8px,1.06vw,17px)}
+#recallTour{display:flex;align-items:center;gap:4px;padding:8px 0;margin:-8px 0;color:inherit;font:inherit;white-space:nowrap;opacity:1}
+#recallTour:disabled{cursor:default}
+#recallTour:enabled{border-radius:4px;padding-inline:5px;margin-inline:-5px}
+#recallTour:disabled svg{display:none}
+#recallTour svg{color:var(--tone);width:15px;height:15px;margin-left:1px}
+#recallTour:enabled:is(:hover,[aria-expanded=true]),#labTour button:hover{color:white;background:#9bd5ff19}
+#labTour{
+ display:flex;align-items:center;gap:1px;z-index:6;position:absolute;left:50%;bottom:max(14px,4%);
+ transform:translateX(-50%);padding:3px;border:1px solid #6c93b394;border-radius:10px;
+ background:#081421ef;box-shadow:0 3px 20px #0006;max-width:98%
+}
+#labTour button{display:grid;place-items:center;align-content:center;min-height:44px;min-width:40px;
+ color:#bad5e6;border-radius:6px;padding:0 5px;line-height:1;font-size:26px}
+#labTour #tourCenter{min-width:125px;font-size:14px;gap:4px}
+#tourCity{font-weight:600;color:#f3f8ff;line-height:1.15;white-space:nowrap}
+#tourStep{font-size:12px;letter-spacing:.04em}
+#labTour #tourEnd{font-size:19px;border-left:1px solid #7691a442}
+.choosing #map:has(#labTour:not([hidden])) .site-pin{pointer-events:none}
+.choosing #map:has(#labTour:not([hidden])) .site-pin .site-tag,
+.choosing #map:has(#labTour:not([hidden])) .site-dot:after,
+.choosing #map:has(#labTour:not([hidden])) .site-pin:before{display:none}
+.choosing #map:has(#labTour:not([hidden])) .site-dot{width:7px;height:7px;box-shadow:0 0 0 1px var(--tone)}
+@media(max-width:349px),(max-height:340px){
+ #labTour{bottom:4px}
+ #labTour button{min-height:36px;min-width:35px}
+ #labTour #tourCenter{min-width:110px;font-size:13px;gap:2px}
+ #tourStep{font-size:11px}
+}
+#recallWorry.high{color:#ffa98e}
+#recallNext{display:grid;gap:3px;--status:#addaff;line-height:1.37}
+#recallNext[data-tone="good"]{--status:#83ebbf}
+#recallNext[data-tone="warning"]{--status:#ffd498}
+#recallNext[data-tone="danger"]{--status:#ff998b}
+#recallHeadline{color:var(--status);font-size:clamp(14px,1.06vw,18px);font-weight:600}
+#recallDetail{color:#bfd0df;font-size:clamp(13px,.95vw,16px)}
+#labProblem,#saveStatus:has(+button:disabled){font-size:13px;line-height:1.3;color:#ffbd94}
+#labReset{
+ width:min(440px,93vw);max-width:96vw;max-height:92dvh;background:linear-gradient(145deg,#172b40,#09101d);
+ border:1px solid #9dbad44a;border-radius:12px;padding:clamp(15px,3vw,24px);color:var(--text);line-height:1.47
+}
+#labReset::backdrop{background:#010710c7;backdrop-filter:blur(5px)}
+#resetTitle{margin:0;font:600 19px/1.26 'Segoe UI',sans-serif}
+#resetLab{color:var(--tone)}
+#resetState{margin-top:7px;color:var(--tone);font-size:14px}
+#labReset p{margin:15px 0;color:#d1e0f0;font-size:15px}
+#labReset #resetBonus{padding:10px 0 0;border-top:1px solid #89adc638;font-size:13px;color:#acbfd4}
+#labReset div:last-child{display:flex;gap:10px;margin-top:18px}
+#labReset button{flex:1;border-radius:6px;padding:10px 5px;font-weight:600;font-size:14px}
+#resetCancel{background:#9cdafa;color:#061725}
+#resetApply{border:1px solid #d88c6a9e;color:#ffc2ac;background:#572b245c}
+#resetApply:hover{background:#64312a}
+#resetCancel:hover{filter:brightness(1.1)}
+#controls.unsaved{box-shadow:0 0 0 1px #ffae80}
+#saveProblem{
+ position:fixed;left:50%;transform:translateX(-50%);bottom:112px;z-index:13;width:max-content;
+ max-width:min(95vw,440px);padding:6px 12px;border:1px solid #ffc8a577;border-radius:7px;
+ color:#ffcbab;background:#201916e8;font-size:13px;pointer-events:none
+}
+#options #changeLab{background:#153348;border-color:#48708a;color:#c3eaff}
+#partyHelp{border-block:1px solid #9dbad42e}
+#partyHelp summary{cursor:pointer;color:#c5dbee;font-size:15px;font-weight:600;padding:11px 1px}
+#partyHelp summary:hover{color:#fff}
+#partyHelp summary:focus-visible{outline:2px solid #9cdafa}
+#modalBody #partyHelp p{margin:0 0 12px}
+#options:has(#partyHelp){scrollbar-width:thin}
+@media(min-width:801px) and (max-height:735px){
+ #sitePicker.hasGames{padding-block:14px;gap:12px}
+ .hasGames .lab-option{min-height:53px;padding:5px 11px}
+ .hasGames .labDay{right:11px;bottom:6px}
+ .hasGames .lab-option:has(.labDay:not([hidden])) .difficulty{margin-top:1px}
+ #labRecall{padding-top:10px;gap:8px}
+ .recallInfo{padding-bottom:8px}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px) and (min-height:581px){
+ #scene:has(#sitePicker.hasGames){--picker:min(54dvh,444px)}
+ #labTop{position:fixed;top:10px;left:14px;right:14px;pointer-events:none}
+ #labTop #backHome{pointer-events:auto}
+ #labTop #labCount{position:absolute;right:0;top:0;padding:6px 9px;font-size:12px;color:#bcd3ec;background:#050d19c7;border-radius:4px}
+ #sitePicker.hasGames{gap:10px;padding-block:12px}
+ .hasGames #siteList{gap:7px}
+ .hasGames .lab-option{min-height:61px;padding:7px 8px;gap:3px 6px}
+ .hasGames .lab-option:has(.labDay:not([hidden])) .difficulty{margin:0}
+ .labDay{right:9px;bottom:7px;font-size:11px}
+ #labRecall{padding-top:9px;gap:7px}
+ #recallStage{font-size:16px}
+ #recallRank,.recallProgress,.recallInfo{font-size:12px}
+ .recallInfo{padding-bottom:6px}
+ #recallHeadline{font-size:14px}
+ #recallDetail{font-size:13px}
+ #sitePicker #resumeSave{font-size:14px;min-height:43px}
+}
+@media(orientation:portrait) and (max-height:770px) and (max-width:800px){
+ #scene:has(#sitePicker.hasGames){--picker:min(62dvh,397px)}
+ #sitePicker.hasGames{gap:7px;padding-block:9px}
+ .hasGames .lab-option{min-height:58px;padding:6px 7px;gap:2px 6px}
+ .labDay{bottom:6px}
+ #labRecall{padding-top:6px;gap:5px}
+ #recallDetail{font-size:12px}
+ #recallNext{gap:2px;line-height:1.3}
+ #sitePicker #resumeSave{min-height:40px}
+}
+@media(orientation:portrait) and (max-height:625px){
+ #scene:has(#sitePicker.hasGames){--picker:min(64dvh,363px)}
+ #sitePicker.hasGames{padding:7px 10px;gap:6px}
+ .hasGames #siteList{gap:5px}
+ .hasGames .lab-option{padding:4px 6px;min-height:52px}
+ .hasGames .lab-text b{font-size:13px}
+ .labDay{right:6px;bottom:4px;font-size:10px}
+ #labRecall{padding-top:5px;gap:4px}
+ #recallStage,#recallHeadline{font-size:13px}
+ #recallDetail{line-height:1.23}
+ .recallInfo{padding-bottom:5px}
+ #sitePicker #resumeSave{min-height:38px;font-size:13px}
+ #sitePicker.hasRun #startGame{padding-inline:11px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ #sitePicker.hasGames{gap:7px;padding:8px 14px}
+ #labTop:has(#labCount:not([hidden])){position:fixed;top:8px;right:10px}
+ #labTop:has(#labCount:not([hidden])) #backHome{padding:5px 8px;background:#080f18c7;border-radius:4px;font-size:12px}
+ #labTop #labCount{display:none}
+ .hasGames #siteList{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .hasGames .lab-option{display:grid;grid-template-columns:auto 1fr;gap:3px 5px;min-height:45px;padding:5px 6px}
+ .hasGames .lab-option .lab-number{font-size:11px}
+ .hasGames .lab-option .lab-text b{font-size:12px}
+ .hasGames .lab-option .lab-text small{display:none}
+ .hasGames .lab-option .difficulty{grid-column:1/-1;margin:0!important;font-size:12px}
+ .labDay{right:6px;bottom:5px;font-size:10px}
+ #labRecall{gap:6px;padding-top:6px}
+ #recallStage{font-size:14px}
+ #recallRank,.recallProgress,.recallInfo,#recallDetail{font-size:12px}
+ .recallInfo{padding-bottom:6px}
+ #recallHeadline{font-size:13px}
+ #sitePicker #resumeSave{min-height:37px;font-size:13px}
+ #sitePicker.hasRun #startGame{padding-inline:11px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:389px){
+ #sitePicker.hasGames{gap:4px;padding-block:5px}
+ .hasGames .lab-option{min-height:37px;padding-block:3px}
+ .labDay{bottom:3px}
+ #labRecall{gap:4px;padding-top:4px}
+ .recallInfo{padding-bottom:3px}
+ #recallNext{gap:0;line-height:1.24}
+ #recallDetail,.recallProgress,.recallInfo{font-size:11px}
+ #sitePicker #resumeSave{min-height:33px;padding:6px}
+}

@@ -1,0 +1,98 @@
+/* Дальность линии и каталог центров */
+.dcPin.inReach:not(.owned) i{border-color:#91f5d6;background:radial-gradient(circle,#afffe7 0 23%,#092e30 31%);box-shadow:0 0 0 2px #042029bd,0 0 9px #79efd487}
+.dcPin.inReach span{color:#8af1d1}
+.dcPin.locatedCity{z-index:5}
+.dcPin.locatedCity span{display:block}
+.dcPin.locatedCity.labelBelow span{top:28px;bottom:auto}
+.dcPin.locatedCity i:after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1.5px solid #fff4bf;box-shadow:0 0 8px #ffc44d8a}
+#sites:has(.dcPin:is(:hover,.target):not(.locatedCity)) .locatedCity:not(:hover) span{display:none}
+@media(prefers-reduced-motion:no-preference){.dcPin.locatedCity i:after{animation:markCenter 1.4s ease-in-out 3 alternate}}
+@keyframes markCenter{0%{transform:scale(.88);opacity:.7}100%{transform:scale(1.23);opacity:1}}
+
+#options:has(#centerDirectory){width:min(530px,95vw);padding:18px 20px;max-height:94dvh}
+#centerDirectory{display:grid;min-width:0;gap:10px;font-size:14px;line-height:1.32;font-variant-numeric:tabular-nums}
+#centerDirectory button,#centerDirectory input,#centerDirectory select{font-family:inherit;min-width:0}
+#centerDirectory :is(input,select,button,summary):focus-visible{outline:2px solid #abdeff;outline-offset:-2px}
+.dirTotals{display:grid;grid-template-columns:repeat(4,1fr);padding:9px 0;background:#0612218f;border:1px solid #8cc6f02e;border-radius:8px}
+.dirTotals span{display:grid;gap:3px;color:#a6bfd3;font-size:12px;padding:0 11px}
+.dirTotals span+span{border-left:1px solid #93b7d22b}
+.dirTotals b{color:#88d4fc;font-size:15px;font-weight:600}
+.dirTotals span:nth-child(2) b{color:#89efd4}
+.dirTotals span:nth-child(n+3) b,.dirOutage{color:#ffcf8b}
+.dirOutage{font-size:13px}
+.dirOrigin,.dirSearch{display:grid;gap:8px;grid-template-columns:auto minmax(0,1fr) 38px;align-items:center;color:#b1c7d9}
+.dirSearch{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#centerDirectory :is(input,select),#rootSource{box-sizing:border-box;width:100%;height:37px;border:1px solid #385267;border-radius:7px;background:#0b1c2a;color:#def1fc;padding:0 10px;font-size:14px}
+#centerDirectory :is(select,button,summary){cursor:pointer}
+#centerDirectory input::placeholder{color:#9cb4c7}
+#centerDirectory input{color-scheme:dark}
+#rootSource{display:grid;place-items:center;padding:0;color:#83d6ff}
+#centerDirectory svg{width:18px;height:18px}
+#centerDirectory .dirHelp{font-size:13px;color:#a1dbc9}
+#centerDirectory .dirHelp summary{width:fit-content}
+#centerDirectory .dirHelp p{font-size:13px;line-height:1.4;margin:5px 0}
+.dirFilter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:1px}
+.dirFilter button{background:#142538;border:1px solid transparent;color:#b3cade;border-radius:7px;min-height:36px;font-size:14px;padding:0 3px}
+.dirFilter button span{font-size:12px;opacity:.8;margin-left:4px}
+.dirFilter button[aria-pressed=true]{color:#98ecd9;background:#123937;border-color:#487e78}
+#dirRows{max-height:clamp(135px,calc(93dvh - 337px),450px);gap:4px;overscroll-behavior:contain;min-width:0}
+#dirRows .dirEntry{grid-template-columns:minmax(0,1fr) 43px;border-radius:3px 7px 7px 3px}
+#dirRows .dirDeal{display:grid;grid-template-columns:1fr auto;column-gap:5px;row-gap:4px;align-items:baseline;color:#c4d6e5;padding:9px 11px;line-height:1.24}
+#dirRows .dirDeal b{color:var(--tone);font-weight:600;font-size:15px}
+#dirRows .dirDeal b span{color:#c3d6e5;font-size:13px;font-weight:400;white-space:nowrap}
+#dirRows .dirDeal em{text-align:right;font-size:13px;font-weight:500;white-space:nowrap;font-style:normal;color:var(--tone)}
+#dirRows .dirDeal small{color:#a7bfd3;font-size:13px}
+#dirRows .dirDeal small+small{text-align:right}
+#dirRows .dirDeal strong{grid-column:1/-1;color:#ffcb86;font-size:13px;font-weight:500}
+#dirRows .crosses{background:#e8a7590c}
+#dirRows .crosses .dirDeal :is(small+small,strong){color:#ffae8b}
+#dirRows button[data-locate]{display:grid;place-items:center;border-left:1px solid #6bacc92e;color:#8fcbef}
+#dirRows button[data-locate] svg{width:20px;height:20px}
+#dirEmpty{display:grid;gap:9px;justify-items:center;padding:12px;color:#b9cbda}
+@media(max-width:455px),(max-height:675px){
+ #options:has(#centerDirectory){padding:11px 12px;max-height:96dvh}
+ #options:has(#centerDirectory) #modalName{font-size:18px}
+ #options:has(#centerDirectory) #modalBody{margin-top:7px}
+ #centerDirectory{gap:7px;font-size:13px}
+ #centerDirectory :is(input,select),#rootSource{height:35px;font-size:13px;padding:0 6px}
+ .dirTotals{padding:7px 0}
+ .dirTotals span{padding:0 6px;font-size:11px}
+ .dirTotals b{font-size:13px}
+ .dirFilter button{font-size:13px;padding:0 2px}
+ .dirFilter button span{margin-left:1px;font-size:11px}
+ #dirRows{max-height:clamp(121px,calc(95dvh - 287px),475px)}
+ #dirRows .dirDeal{padding:8px 7px}
+ #dirRows .dirEntry{grid-template-columns:minmax(0,1fr) 36px}
+ #dirRows .dirDeal b{font-size:14px}
+ #dirRows .dirDeal :is(b span,em,small,strong){font-size:12px}
+ .dirSearch{grid-template-columns:1fr 1.08fr}
+}
+@media(max-width:361px){
+ #centerDirectory{gap:6px}
+ #centerDirectory :is(input,select){font-size:12px}
+ .dirFilter button{font-size:12px}
+ .dirTotals span{font-size:10px;padding:0 4px}
+ #dirRows .dirDeal :is(b span,em,small,strong){font-size:11px}
+ #dirRows .dirDeal b{font-size:13px}
+ #dirRows .dirDeal{column-gap:4px;padding:8px 5px}
+}
+@media(max-height:490px) and (min-width:550px){
+ #options:has(#centerDirectory){width:min(95vw,800px)}
+ #centerDirectory{grid-template-columns:minmax(228px,.76fr) minmax(0,1fr);column-gap:12px;align-content:start}
+ #centerDirectory>*{grid-column:1}
+ #dirRows,#dirEmpty{grid-column:2;grid-row:1/9;align-self:start;max-height:calc(95dvh - 68px)}
+ .dirFilter button{font-size:12px}
+ .dirTotals span{padding:0 4px;font-size:10px}
+ #dirRows .dirDeal :is(b span,em,small,strong){font-size:11px}
+ #dirRows .dirDeal b{font-size:13px}
+ #dirRows .dirDeal{padding:7px 5px}
+ #centerDirectory :is(input,select){font-size:12px}
+}
+@media (max-height:490px) and (min-width:550px) and (max-width:660px){
+ .dirFilter button{display:grid;place-items:center;gap:0;line-height:1.15;padding:2px}
+ .dirFilter button span{margin-left:0}
+ .dirOrigin{grid-template-columns:1fr 32px}
+ .dirOrigin label{position:absolute;clip-path:inset(100%)}
+ .dirSearch{grid-template-columns:1fr 1.16fr}
+ #centerDirectory :is(input,select){padding-inline:3px}
+}

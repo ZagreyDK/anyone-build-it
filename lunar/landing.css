@@ -1,0 +1,39 @@
+:root{color-scheme:dark;background:#000}
+*,*::after,*::before{box-sizing:border-box}
+body{margin:0}
+.enter-game{-webkit-tap-highlight-color:transparent}
+.enter-game:focus-visible{outline:2px solid #ffda9d;outline-offset:4px}
+.lunar-view{container-type:inline-size;--x:50%;--ay:74%;--inset:max(3.3%,env(safe-area-inset-left));--top:max(5%,env(safe-area-inset-top))}
+#landing{position:fixed;inset:0;overflow:hidden;background:#000 url(3.png) center / cover no-repeat}
+#twinkle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* Радиус диска 183 пикселя, центр (833, 405) на панораме 1672 × 941. */
+#weather{
+ --px:max(100vw / 1672,100dvh / 941);
+ position:absolute;pointer-events:none;transform:translate(-50%,-50%);
+ width:calc(366 * var(--px));height:auto;
+ left:calc(50% - 3 * var(--px));top:calc(50% - 65.5 * var(--px));
+}
+.lunar-view h1{
+ position:absolute;top:var(--top);left:var(--inset);margin:0;
+ font:300 clamp(16px,1.85cqw,42px)/1.15 "Segoe UI Light","Segoe UI",sans-serif;
+ color:#f8f6f2;letter-spacing:.13em;text-shadow:0 2px 9px #000b;white-space:nowrap
+}
+.enter-game{
+ position:absolute;left:var(--x);top:var(--ay);transform:translate(-50%,-50%);
+ display:flex;align-items:center;justify-content:center;white-space:nowrap;
+ min-width:clamp(170px,14.5cqw,340px);min-height:clamp(46px,3.6cqw,82px);padding-left:.31em;
+ font:600 clamp(14px,1.04cqw,24px)/1.35 "Segoe UI",sans-serif;
+ text-transform:uppercase;letter-spacing:.31em;text-decoration:none;
+ color:#ffe1b3;border:1px solid #e6ca9266;background:linear-gradient(90deg,#18161355,#eeb7701c,#18161355);
+ transition:background-color .2s,box-shadow .2s
+}
+.enter-game:before,.enter-game:after{content:"";position:absolute;top:50%;height:1px;width:3.6cqw;background:linear-gradient(to right,transparent,#f3cf92b3)}
+.enter-game:before{right:100%}
+.enter-game:after{left:100%;transform:rotate(180deg)}
+.enter-game:hover,.enter-game:focus-visible{background-color:#f8bb5426;box-shadow:0 0 36px #efb87418}
+@media(min-aspect-ratio:2/1){#landing{background-size:contain}#twinkle{object-fit:contain}}
+@media(min-aspect-ratio:2/1){#weather{--px:min(100vw / 1672,100dvh / 941)}}
+@media(prefers-reduced-motion:reduce){#twinkle,#weather{display:none}}
+@media(max-width:600px){
+ .lunar-view{--inset:max(5%,env(safe-area-inset-left))}
+}

@@ -1,0 +1,113 @@
+/* Оптика. Игровая сетка 7×7 и по клетке вокруг поля для входа и выхода. */
+#field.opticField{background:linear-gradient(160deg,#102537,#09141f 65%);gap:8px;padding:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#field.opticField .puzzleTop b{font-weight:600;color:#ffda90}
+#field.opticField .puzzleNote{text-align:center;color:#b8d1e2;min-height:1.4em;font-size:13px}
+:is(#field,#opticReplay) .opticBoard{display:block;width:min(100%,46dvh,465px);border:1px solid #264557;border-radius:11px;background:radial-gradient(ellipse at 50% 42%,#112b3f,#081522 66%,#06101d);box-shadow:inset 0 0 28px #020a1363}
+:is(#field,#opticReplay) .opticDiagram{width:100%;height:100%;position:absolute;inset:0;display:block;stroke-width:1;stroke:none;pointer-events:none}
+#field .opticBoard button[data-rail]{display:block;position:absolute;width:11.11112%;height:11.11112%;margin:0;border:1px solid transparent;border-radius:25%;background:transparent;outline-offset:0}
+#field .opticBoard button[aria-pressed=true]{cursor:grab}
+#field .opticBoard.sliding,#field .opticBoard.sliding button{cursor:grabbing}
+#field .opticBoard button.advised{background:#ffbc481f;border:2px solid #ffd587;box-shadow:0 0 15px #f8b74588}
+#field .opticBoard button:focus-visible{outline:2px solid #fff}
+@media (hover:hover) {
+ #field .opticBoard:not(.sliding) button:hover{background:#82d8ff18;border-color:#96ebff7a}
+}
+:is(#field,#opticReplay) .opticBoard .opSpark,:is(#field,#opticReplay) .opticBoard .opHalo{opacity:0}
+:is(#field,#opticReplay) .opticBoard .lit .opSpark,:is(#field,#opticReplay) .opticBoard .lit .opHalo{opacity:1}
+:is(#field,#opticReplay) .opGem.lit .opCrystal,:is(#field,#opticReplay) .opGoal.lit .opReceiver{fill:#ffb340;stroke:#fff9cb;stroke-width:2.6px}
+:is(#field,#opticReplay) .opGoal.lit .opReceiver{fill:#f4ffdb}
+#field .opticTools{display:grid;grid-template-columns:1.25fr 1fr 1.3fr;gap:6px;min-width:0}
+#field .opticTools button{background:#14293b;border:1px solid #3a566b;color:#cae3f6;min-height:40px;border-radius:7px;padding:5px 2px;font-size:14px;touch-action:manipulation}
+#field .opticTools button:disabled{opacity:.5;cursor:default}
+#field #opticHint:enabled{color:#ffdc95;border-color:#906e3c;background:#45351e5c}
+#field .opticTools button:enabled:hover{border-color:#a1e5fc}
+#field .opticTools button:focus-visible{outline:2px solid #b6deff;outline-offset:1px}
+#field.opticField.aligned .opticBoard{border-color:#87ffe1;box-shadow:0 0 26px #68e5d131,inset 0 0 20px #53e2b721}
+#field.opticField.aligned :is(.puzzleNote,.puzzleTop b){color:#90f6d5}
+@media (prefers-reduced-motion:no-preference) {
+ .opticDiagram .opPulse{animation:opFlow .85s linear infinite}
+ @keyframes opFlow{to{stroke-dashoffset:-64}}
+ .opticDiagram .opHalo,.opticDiagram .opSpark{transition:opacity .15s ease-out}
+ .opticDiagram .lit .opHalo{animation:opFlash .35s ease-out}
+ @keyframes opFlash{from{transform:scale(.4)}60%{transform:scale(1.35)}to{transform:scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){.opticDiagram .opPulse{display:none}}
+@media(max-height:960px){
+ #scene.challenge #activities:has(.opticField) header{display:none}
+ #scene.challenge #test:has(.opticField){gap:7px}
+ #field.opticField{padding:9px;gap:7px}
+ #scene.challenge #test:has(.opticField)>p{font-size:14px;line-height:1.34}
+}
+@media(max-height:850px){
+ #scene.challenge #activities:has(.opticField){top:0}
+ #scene.challenge #activityBody:has(.opticField){padding-block:8px}
+ #field .opticBoard{width:min(100%,48dvh,395px)}
+}
+@media(max-height:635px),(max-width:380px){
+ #scene.challenge #test:has(.opticField){gap:4px}
+ #scene.challenge #test:has(.opticField)>p{font-size:13px;line-height:1.28;margin:0 0 4px}
+ #scene.challenge #test:has(.opticField) .quit{padding:5px 8px}
+ #field.opticField{padding:7px;gap:5px}
+ #field .opticBoard{width:min(100%,49dvh,325px)}
+ #field.opticField .puzzleNote{font-size:12px}
+ #field .opticTools button{min-height:36px;font-size:12px}
+}
+@media(max-height:530px) and (min-width:525px){
+ #scene.challenge #activities:has(.opticField){width:min(775px,100%)}
+ #scene.challenge #activityBody:has(.opticField){padding-block:5px}
+ #scene.challenge #test:has(.opticField){display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;align-content:start;align-items:center}
+ #scene.challenge #test:has(.opticField)>p{grid-area:2/1/3/3;margin:0 0 1px}
+ #scene.challenge #test:has(.opticField)>h2{grid-area:1/1}
+ #scene.challenge #test:has(.opticField)>.row{grid-area:1/2;gap:12px}
+ #field.opticField{grid-area:3/1/4/3;grid-template-columns:48% minmax(0,1fr);column-gap:10px;align-items:center}
+ #field .opticBoard{width:min(100%,calc(100dvh - 106px));grid-area:1/1/5/2}
+ #field .opticTools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #field #opticHint{grid-column:span 2}
+ #field.opticField .puzzleTop{gap:4px}
+ #field.opticField .puzzleTop b{font-size:13px}
+}
+@media(min-height:600px){
+ @container (min-width:700px){
+  #field.opticField{grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);align-items:center;column-gap:18px;padding:15px;grid-template-rows:auto auto 1fr auto}
+  #field .opticBoard{grid-area:1/1/5/2;width:min(100%,53dvh,535px)}
+  #field .opticTools{grid-template-columns:minmax(0,1fr)}
+  #field .opticTools button{min-height:42px}
+ }
+}
+#test #opticReview{color:#8debd0;border-color:#45796c;background:#12353b85}
+#options:has(#opticReplay){width:min(720px,96vw);max-width:96vw;padding:16px 19px;max-height:96dvh;scrollbar-width:thin;--accent:#92e9d4}
+#options:has(#opticReplay) #modalName{font-size:20px}
+#modalBody:has(#opticReplay){grid-template-columns:minmax(0,1fr);margin-top:9px}
+#opticReplay{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);gap:19px;align-items:center;color:#c4dbe8;font:15px/1.35 "Segoe UI",sans-serif}
+#opticReplay .opticBoard{position:relative;display:block;margin:auto;aspect-ratio:1;width:min(100%,calc(96dvh - 92px));touch-action:auto}
+.opSteps,#opGuide{display:grid;gap:12px}
+.opSteps>strong{font-size:16px;color:#e3f3ff}
+.opProgress,.opControls{display:flex;gap:6px}
+.opProgress i{flex:1;height:4px;border-radius:4px;background:#22435a}
+.opProgress i.done{background:#83e8ca}
+#opGuide{background:#0b1925;border:1px solid #293d51;border-radius:8px;gap:7px;min-height:121px;padding:13px;align-content:center}
+#opGuide b{color:#ffd297}
+#opGuide small{color:#8ad9f4;font-size:13px}
+#opticReplay button{min-height:41px;padding:6px 9px;font-size:14px}
+#opticNext{flex:1}
+#opticPrev{flex:.57}
+@media(max-width:625px),(max-height:480px){
+ #options:has(#opticReplay){padding:9px 11px}
+ #options:has(#opticReplay) #modalName{font-size:18px}
+ #modalBody:has(#opticReplay){margin-top:5px}
+ #opticReplay{font-size:13px;gap:10px}
+ #opGuide{min-height:93px;padding:7px 10px;gap:4px}
+ .opSteps{gap:7px}
+ .opSteps>strong{font-size:14px}
+ #opticReplay button{min-height:36px;font-size:13px;padding:5px}
+}
+@media(max-width:540px) and (min-height:441px){
+ #options:has(#opticReplay){width:min(96vw,416px)}
+ #opticReplay{grid-template-columns:minmax(0,1fr)}
+ #opticReplay .opticBoard{width:min(100%,calc(96dvh - 312px))}
+}
+@media(max-height:440px) and (min-width:500px){
+ #opticReplay{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #opticReplay .opticBoard{width:min(100%,calc(96dvh - 65px))}
+ #opGuide{min-height:89px}
+}

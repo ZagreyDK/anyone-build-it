@@ -1,0 +1,130 @@
+/* Строго от ширины шторки: раскрыта на две трети либо велик сам экран. */
+@container (width > 600px) {
+  #activities #activityBody, #activities #runFoot {
+    --side-gap:clamp(20px,3.8cqw,52px);
+    --stats-width:clamp(236px,37cqw,410px);
+    --inner-pad:calc(var(--pad) + 8px);
+  }
+  #activities #activityBody:has(#run:not([hidden])) {
+    scrollbar-gutter:auto;
+    padding-block:var(--gap);
+    padding-right:var(--inner-pad);
+  }
+  #activities #run {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) var(--stats-width);
+    grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr);
+    gap:0 var(--side-gap);
+    min-height:min-content;
+  }
+  #activities #run #coreTap {
+    grid-area:1/1/-1/2;
+    min-height:190px;
+    justify-self:center;
+    max-width:790px;
+    background:radial-gradient(ellipse closest-side,#478ac515,transparent);
+  }
+  #activities #run #coreTap:hover:enabled {
+    background:radial-gradient(ellipse closest-side,#4fb8ff24,transparent);
+  }
+  #activities #run .summary {
+    grid-area:2/2;
+    margin-bottom:clamp(12px,2.1vh,28px);
+    padding-bottom:clamp(8px,1.35vh,18px);
+    border-bottom:1px solid #90caea33;
+    font-size:clamp(12px,1.65cqw,15px);
+    letter-spacing:.12em;
+  }
+  #activities #run #gain {
+    font-size:clamp(14px,2.1cqw,21px);
+    text-transform:none;
+    gap:5px;
+  }
+  #activities #run .training {grid-area:3/2}
+  #activities #run :is(#workName,#percentage) {font-size:clamp(16px,2.45cqw,24px)}
+  #activities #run progress {margin:clamp(8px,1.6vh,19px) 0;height:5px}
+  #activities #run .stats {
+    font-size:clamp(14px,1.86cqw,18px);
+    margin-top:clamp(5px,1.2vh,15px)
+  }
+  #activities #run #rhythm {
+    grid-area:4/2;
+    margin-top:clamp(16px,3.4vh,44px);
+    border-top:1px solid #90caea33;
+    padding-top:clamp(14px,2.5vh,32px);
+    font-size:clamp(13px,1.86cqw,17px);
+  }
+  #activities #run .beatProgress {margin-block:clamp(8px,1.4vh,15px)}
+  #activities #run #rhythmHint {
+    min-height:3.9em;
+    font-size:clamp(13px,1.75cqw,16px);
+    line-height:1.35;
+    text-wrap:pretty;
+  }
+  /* Кнопка тренировки и кнопка импульса выровнены по нижней кромке. */
+  #activities #runFoot {
+    width:calc(100% - var(--tab-space) - var(--inner-pad) - var(--side-gap) - var(--stats-width));
+    padding-top:0;
+    margin-right:auto;
+  }
+  #activities #run #goTest {
+    position:absolute;
+    bottom:var(--bottom);
+    right:var(--inner-pad);
+    width:var(--stats-width);
+    min-height:var(--button-height);
+    padding:6px;
+    font-size:clamp(13px,1.8cqw,17px);
+  }
+  #activities #runFoot #impulse {
+    max-width:400px;
+    padding-block:5px;
+    margin-inline:auto;
+    font-size:clamp(15px,2cqw,18px);
+  }
+  @media(max-height:650px) {
+    #activities #run .summary {margin-bottom:6px;padding-bottom:5px}
+    #activities #run #rhythm {margin-top:11px;padding-top:10px}
+    #activities #run :is(#workName,#percentage) {font-size:18px}
+    #activities #run .stats,#activities #run #rhythm {font-size:14px}
+    #activities #run #rhythmHint {font-size:13px;min-height:0}
+    #activities #run progress,#activities #run .beatProgress {margin-block:6px}
+  }
+}
+
+/* В высокой шторке кристалл сверху, а две колонки показателей и действий под ним. */
+@container (600px < width < 75vh) {
+  #activities #run {grid-template-rows:minmax(216px,1fr) auto auto}
+  #activities #run #coreTap {grid-area:1/1/2/-1}
+  #activities #run .summary {
+    grid-area:2/2;
+    margin:var(--gap) 0 0;
+    padding:var(--gap) 0;
+    border-bottom:0;
+    border-top:1px solid #90caea33;
+  }
+  #activities #run .training {grid-area:3/2}
+  #activities #run #rhythm {
+    grid-area:2/1/4/2;
+    margin-top:var(--gap);
+    padding-block:var(--gap);
+  }
+  #activities #run .stats {margin-top:7px}
+}
+
+@container (width > 600px) {
+  @media (max-height:470px) {
+    #scene #activities:has(#run:not([hidden])) > header {display:none}
+    #activities #activityBody:has(#run:not([hidden])) {padding-block:3px}
+    #activities #run {line-height:1.28}
+    #activities #run #coreTap {min-height:145px}
+    #activities #run .summary {min-height:21px;padding-bottom:3px;margin-bottom:3px}
+    #activities #run #gain {font-size:14px}
+    #activities #run :is(#workName,#percentage) {font-size:16px}
+    #activities #run .stats {margin-top:3px;font-size:13px}
+    #activities #run #rhythm {margin-top:6px;padding-top:6px;font-size:13px}
+    #activities #run progress,#activities #run .beatProgress {margin-block:4px}
+    #activities #run #rhythmHint {display:none}
+    #activities #run #shortHint {display:block;color:#a7bdd0;font-size:12px}
+  }
+}

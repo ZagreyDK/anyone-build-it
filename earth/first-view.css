@@ -1,0 +1,103 @@
+#options:has(#firstOrders){width:min(528px,95vw);max-height:95dvh;padding:20px}
+#firstOrders{--ink:#97d7ff;display:grid;min-width:0;gap:12px;line-height:1.35;color:#e5f1fb;font-size:15px}
+#firstOrders .action{background:var(--ink);font-size:15px;min-height:44px}
+#firstOrders button:focus-visible,#dirProject:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#firstOrders .firstArt{width:80px;height:auto;align-self:center;stroke:none}
+.orderList,.orderData,.orderPortrait div,#orderInfo{display:grid;min-width:0}
+.orderIntro,#orderInfo{color:#bdcfdf;font-size:14px}
+.orderList{gap:7px}
+.orderCard,.orderPortrait{display:flex;align-items:center;text-align:left;gap:14px;padding:10px 12px;border:1px solid #91b4df38;border-radius:10px;background:#030b1566}
+.orderData{flex:1;gap:3px}
+.orderHead{display:flex;align-items:baseline;justify-content:space-between;gap:0 6px;flex-wrap:wrap}
+.orderHead strong{font-size:16px}
+.orderHead b,.orderPortrait b,#orderInfo b,.orderNext{color:var(--ink)}
+.orderHead b,.orderCost{font-size:13px;font-variant-numeric:tabular-nums}
+.orderCost{color:#a7bed1;display:flex;align-items:center;gap:7px}
+.orderCost i{height:3px;width:3px;border-radius:50%;background:#a7bed1}
+.orderCard[aria-pressed=true],.orderPortrait{
+ border-color:var(--ink);background:linear-gradient(112deg,color-mix(in srgb,var(--ink) 15%,#0a1422),#101d2f);
+ box-shadow:inset 3px 0 var(--ink),0 0 16px color-mix(in srgb,var(--ink) 6%,transparent)}
+@media(hover:hover){.orderCard:hover{border-color:var(--ink)}.orderActions button:hover{text-decoration:underline}}
+#orderInfo{gap:6px;min-height:80px;align-content:center;padding:0 6px}
+#firstOrders .orderPortrait .firstArt{width:104px}
+.orderPortrait strong{font-size:21px}
+.orderPortrait div{gap:4px}
+.orderSteps{list-style:none;padding:0;margin:0}
+.orderSteps li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b3d6fd27;padding:10px 4px;gap:10px}
+.orderSteps b{color:var(--ink);font-weight:500;font-size:14px}
+.orderSteps .linked b{color:#99efcc}
+.orderNext{text-align:center;font-size:17px}
+.orderActions{display:flex;justify-content:space-evenly;color:#c5d6e6;font-size:14px}
+.orderActions button{padding:9px}
+#firstOrders small{text-align:center;font-size:13px}
+#dirProject{color:#9fe0f4;border-color:#84e4ff52;font-size:13px;padding:7px}
+@media(max-width:500px),(max-height:670px){
+ #options:has(#firstOrders){padding:13px}
+ #options:has(#firstOrders) #modalBody{margin-top:7px}
+ #firstOrders{gap:9px;font-size:14px}
+ .orderHead strong{font-size:15px}
+ .orderIntro,#orderInfo{font-size:13px}
+ .orderData{gap:2px}
+ .orderCard,.orderPortrait{gap:10px;padding:7px 8px}
+ #firstOrders .firstArt{width:64px}
+ .orderCost,.orderHead b{font-size:12px}
+ .orderPortrait strong{font-size:18px}
+ #orderInfo{padding:0 3px;min-height:0}
+ #firstOrders .action{font-size:14px}
+}
+@media(max-width:410px){
+ .orderHead{display:grid}
+ .orderCard{gap:9px}
+ .orderPortrait strong{font-size:16px}
+ #firstOrders .orderPortrait .firstArt{width:76px}
+}
+@media(max-width:359px){
+ #options:has(#firstOrders){padding:10px}
+ .orderIntro,#orderInfo,.orderCost{font-size:12px}
+ #firstOrders .firstArt{width:49px}
+ .orderCard{padding:5px 6px;gap:6px}
+ .orderHead strong,.orderCities{font-size:13px}
+ .orderData{gap:0}
+ .orderCost{font-size:11px;gap:5px}
+ .orderNext{font-size:15px}
+ .orderActions button{font-size:13px}
+}
+.orderPreview{font-size:13px;font-weight:600;line-height:1.28}
+#modalBody .orderGain{color:#86eac7}
+#modalBody .orderLoss{color:#ffc18a}
+@media(max-height:460px) and (min-width:540px){
+ #options:has(#firstOrders){padding:8px 11px;max-height:97dvh}
+ #options:has(#firstOrders) #modalBody{margin-top:4px}
+ #firstOrders .action,#firstOrders .minor{min-height:36px;font-size:13px;padding:6px}
+ #firstOrders #orderInfo{gap:4px}
+ #firstOrders:not(:has(.orderList)){grid-template-columns:1fr 1fr;gap:6px 12px}
+ #firstOrders .orderSteps{grid-column:1;grid-row:2/4}
+ #firstOrders .orderPortrait .firstArt{width:64px}
+ #firstOrders .orderPortrait{padding:6px;grid-row:1;grid-column:1}
+ #firstOrders .orderPortrait strong{font-size:16px}
+ #firstOrders .orderPortrait b,.orderActions button{font-size:13px}
+ #firstOrders .orderActions{grid-row:4;grid-column:1}
+ #firstOrders .orderNext{font-size:14px;align-self:center}
+ #firstOrders .orderSteps li{padding:8px 0;font-size:13px}
+ #firstOrders small{grid-column:1/-1;font-size:11px}
+ #firstOrders:has(#finishOrder) #finishOrder{align-self:center}
+
+ #options:has(.orderList){width:min(820px,96vw)}
+ #firstOrders:has(.orderList){grid-template-columns:1.16fr 1fr;gap:5px 12px;align-content:start}
+ .orderList{grid-column:1;grid-row:1/5;gap:5px}
+ #firstOrders .orderCard .firstArt{width:45px}
+ .orderCard{padding:3px 5px;gap:6px}
+ .orderHead strong,.orderCities{font-size:13px}
+ .orderData{gap:0}
+ .orderCost,.orderHead b{font-size:11px;gap:5px}
+ .orderIntro,#orderInfo{font-size:12px}
+}
+#centerDirectory:has(#dirProject) #dirRows{max-height:clamp(128px,calc(93dvh - 383px),450px)}
+@media(max-width:455px),(max-height:675px){
+ #centerDirectory:has(#dirProject) #dirRows{max-height:clamp(108px,calc(95dvh - 330px),475px)}
+}
+@media(max-height:490px) and (min-width:550px){
+ #centerDirectory:has(#dirProject){row-gap:4px}
+ #centerDirectory:has(#dirProject) #dirRows{max-height:calc(95dvh - 68px)}
+ #dirProject{padding:4px}
+}

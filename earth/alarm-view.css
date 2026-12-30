@@ -1,0 +1,101 @@
+#options:has(.alarmReport){width:min(496px,95vw);padding:17px 20px;max-height:96dvh;scrollbar-width:thin}
+#options:has(.alarmReport) #modalBody{margin-top:9px;grid-template-columns:minmax(0,1fr)}
+.alarmReport{
+ --signal:#79ebce;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+ font:14px/1.35 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#c6daec;
+}
+.alarmReport.check{--signal:#ffda8b}
+.alarmReport.cut{--signal:#ffb082}
+.alarmReport.critical{--signal:#ff9288}
+.alarmState,.alarmProjection,.alarmEffects,.alarmChoices{display:grid;gap:6px;align-content:start;min-width:0}
+.alarmHeading{display:flex;align-items:center;gap:12px;color:var(--signal)}
+.alarmHeading b{font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.03em}
+.alarmHeading strong{font-size:16px;font-weight:600}
+.alarmGauge{position:relative;margin:3px 12px 17px 1px;height:7px;isolation:isolate}
+.alarmGauge>div,.alarmGauge>div:before{
+ content:"";position:absolute;inset:0;border-radius:4px;
+ background:linear-gradient(90deg,#6fd9bb 40%,#f9d375 40% 70%,#ffab70 70% 90%,#ff8178 90%);
+}
+.alarmGauge>div:before{background:#051325ad;clip-path:inset(0 0 0 var(--level))}
+.alarmGauge i{position:absolute;left:var(--level);width:3px;top:-3px;bottom:-3px;border-radius:2px;box-shadow:0 0 6px var(--signal);background:#fff;transform:translateX(-50%);z-index:1}
+.alarmGauge span{position:absolute;transform:translateX(-50%);top:9px;font-size:11px;color:#a6bad0}
+.alarmGauge span:before{content:"";position:absolute;left:50%;width:2px;height:7px;top:-9px;background:#102234}
+.alarmCause{color:#c3d6e8;font-size:13px;overflow-wrap:anywhere}
+.auditTable{border-collapse:separate;border-spacing:0;border:1px solid #28465c;border-radius:8px;overflow:hidden;background:#081624c9;table-layout:fixed;width:100%;text-align:right}
+.auditTable th,.auditTable td{padding:6px 10px;font-weight:500;line-height:1.25}
+.auditTable thead th{background:#11283a;color:#c1d9e9;font-weight:600}
+.auditTable th:first-child{text-align:left;width:32%}
+.auditTable tbody th{color:#adc3d3;font-weight:400}
+.auditTable tbody tr+tr>*{border-top:1px solid #1a3043}
+.auditTable .now{color:#eef8ff}
+.auditTable .better{background:#14353480}
+.auditTable th.better,.auditTable .better.changed{color:#80f0ca}
+.auditTable th.worse,.auditTable .worse.changed{color:#ffc18f}
+.alarmEffects{padding:9px 12px;border-left:2px solid var(--signal);background:#98bce70a;font-size:13px;gap:3px}
+.alarmNext{color:#ffcb98}
+.critical .alarmVerdict{color:#ffb8a6}
+.alarmChoices button{cursor:pointer;min-width:0;touch-action:manipulation;line-height:1.25;padding:8px 5px;border:1px solid #3c617b;border-radius:7px;color:#c1e4ff;background:#152838;font-size:14px}
+.alarmChoices button:focus-visible{outline:2px solid white;outline-offset:1px}
+.alarmChoices button:enabled:hover{filter:brightness(1.23)}
+.alarmBoth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.alarmBoth button{display:grid;align-content:center;gap:4px;min-height:60px;background:#123550;color:#bcf0ff;border-color:#457da0}
+.alarmBoth button strong{font-size:15px;font-weight:600}
+.alarmBoth button span{font-size:13px}
+#fastAudit:enabled{color:#99f5da;background:#103432;border-color:#347e72}
+#fastAudit:disabled{background:#101f2c;color:#90a5b6;border-color:#2d4154;cursor:default}
+.alarmChoices #alarmOrbit{color:#a7efff;border-color:#467384}
+#modalBody .alarmReport small,.alarmLock{font-size:13px;color:#afc3d6;line-height:1.3}
+#modalBody .alarmReport .alarmPause{font-size:12px;text-align:center;color:#93acbf}
+@media(max-width:450px),(max-height:690px){
+ #options:has(.alarmReport){padding:12px 14px}
+ #options:has(.alarmReport) #modalBody{margin-top:5px}
+ #options:has(.alarmReport) h2{font-size:18px}
+ .alarmReport{gap:8px;font-size:13px}
+ .alarmState,.alarmProjection,.alarmChoices{gap:5px}
+ .alarmHeading b{font-size:24px}
+ .alarmHeading strong,.alarmBoth button strong{font-size:14px}
+ .alarmEffects{padding:6px 8px}
+ .auditTable th,.auditTable td{padding:5px 6px}
+ .alarmChoices button,.alarmEffects,.alarmBoth button span,#modalBody .alarmReport small{font-size:12px}
+ .alarmBoth button{min-height:51px}
+}
+@media(max-width:365px),(max-height:590px){
+ #options:has(.alarmReport){padding:8px 10px}
+ .alarmReport{gap:6px;font-size:12px}
+ .alarmGauge{height:6px;margin-block:2px 15px}
+ .alarmGauge span{top:7px}
+ .alarmGauge span:before{top:-7px;height:6px}
+ .alarmCause,.alarmBoth button strong{font-size:12px}
+ .alarmEffects{line-height:1.25}
+ .auditTable th,.auditTable td{padding:4px}
+ .alarmBoth{gap:5px}
+ .alarmBoth button{padding:6px 3px}
+ #modalBody .alarmReport .alarmPause{font-size:11px}
+}
+@media(min-width:535px) and (max-height:530px){
+ #options:has(.alarmReport){width:min(805px,97vw);padding:6px 10px}
+ #options:has(.alarmReport) #modalBody{margin-top:3px}
+ .alarmReport{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 10px;align-content:start}
+ .alarmState,.alarmProjection{grid-column:1}
+ .alarmEffects,.alarmChoices{grid-column:2}
+ .alarmState,.alarmEffects{grid-row:1}
+ .alarmProjection,.alarmChoices{grid-row:2}
+ .alarmHeading b{font-size:20px}
+ .alarmHeading strong{font-size:13px}
+ .alarmChoices{gap:4px}
+ .alarmChoices button{padding:5px 2px}
+ .alarmBoth button{min-height:44px}
+ #modalBody .alarmReport small,.alarmBoth button span,.alarmEffects{font-size:11px}
+ .auditTable th,.auditTable td{padding:3px 4px}
+}
+
+@media (max-width:365px) and (max-height:620px){
+ .alarmReport{gap:5px}
+ .alarmState,.alarmProjection,.alarmChoices{gap:4px}
+ .auditTable th,.auditTable td{padding:3px 4px}
+ .alarmChoices button{padding-block:5px}
+ .alarmBoth button{min-height:44px}
+ .alarmEffects{padding-block:5px}
+}
+#modalBody:has(#backToAlarm){gap:6px}
+#modalBody #backToAlarm{padding-block:7px;min-height:35px}

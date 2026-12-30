@@ -1,0 +1,52 @@
+/* Сравнение дневных замеров кампании. */
+#options:has(.trendView){width:min(694px,95vw);padding:clamp(14px,3vw,23px)}
+.trendView{display:grid;min-width:0;gap:12px;font-variant-numeric:tabular-nums}
+.trendNav{display:flex;align-items:stretch;gap:4px;padding:4px;background:#04101c80;border:1px solid #bedcff20;border-radius:8px}
+.trendNav button{flex:1;min-width:0;padding:9px 5px;color:#bed0e2;font-size:14px;border-radius:5px}
+.trendNav button[aria-pressed=true]{color:var(--mine);background:color-mix(in srgb,var(--mine) 12%,#101b2c);font-weight:600}
+.trendNav button:hover,.trendTools button:enabled:hover{background:#aadeff1a}
+#modalBody .trendHeader{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;line-height:1.2}
+#trendDay{font-size:20px}
+#trendDelta{font-size:15px;color:var(--mine)}
+.trendFrame{position:relative;min-width:0}
+#trendPlot{height:clamp(124px,24dvh,227px);min-width:0}
+#trendPlot svg{width:100%;height:100%;stroke:none;stroke-width:1}
+#trendPlot text{fill:#acc0d3;font-size:12px}
+#trendRange{position:absolute;inset:0 3px 0 26px;margin:0;height:100%;width:calc(100% - 29px);opacity:0;cursor:ew-resize;touch-action:pan-y}
+.trendFrame:has(:focus-visible){outline:1px solid var(--mine);outline-offset:3px}
+.trendSeries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-width:0}
+.trendSeries button{color:#e5f4ff;padding:9px 8px;text-align:left;background:#9bd5ff08;border-radius:6px;border:1px solid #92b5d230;display:grid;gap:4px}
+.trendSeries button[aria-pressed=true],.trendSeries button:hover{border-color:var(--line)}
+.trendSeries button span{font-size:13px;color:var(--line);display:flex;align-items:center;gap:6px;line-height:1.25}
+.trendSeries i{background:var(--line);width:6px;height:6px;flex-shrink:0;border-radius:100%}
+.trendSeries button.low span{color:#9cb1c8}
+.trendSeries b{font-size:17px}
+.trendTools{display:flex;flex-wrap:wrap;gap:7px}
+.trendTools button{font-size:13px;color:#b1d9fa;border:1px solid #9dc8f335;padding:7px 10px;border-radius:5px}
+.trendTools button:disabled{color:#8f9fb1;cursor:default}
+#trendSpan{margin-left:auto}
+.trendDetail{display:grid;gap:5px;line-height:1.35;min-height:53px;padding:6px 12px;border-left:2px solid var(--mine);background:linear-gradient(90deg,#9ce9ff09,transparent)}
+.trendDetail strong{font-size:15px}
+#modalBody .trendDetail small{font-size:13px;color:#bdcfe2}
+.trendOpen.minor{display:flex;align-items:center;justify-content:center;gap:9px;color:#aadcf4}
+#race .trendOpen{font-size:14px;padding-block:7px}
+@media (max-width:620px){
+ .trendView{gap:9px}
+ .trendSeries{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .trendSeries button{padding:7px}
+ .trendSeries button span{font-size:12px}
+ .trendNav button{font-size:13px;padding:6px 4px;line-height:1.2}
+ .trendTools{gap:5px}
+ .trendTools button{font-size:12px;padding:7px}
+ #trendSpan{margin-left:0}
+ #trendPlot{height:clamp(118px,20dvh,174px)}
+ #trendDay{font-size:17px}#trendDelta{font-size:13px}
+}
+@media (max-height:680px){
+ #options:has(.trendView){padding-block:12px;max-height:96dvh}
+ .trendView{gap:7px}
+ .trendDetail{min-height:0}
+ #trendPlot{height:124px}
+ .trendSeries button{padding-block:6px}
+}
+.trendTools[hidden]{display:none}

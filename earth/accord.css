@@ -1,0 +1,47 @@
+/* Две стороны переговоров и разрешённая область паритета. */
+#options:has(.accordDialog){width:min(510px,94vw);scrollbar-width:thin}
+#modalBody .accordDialog{display:grid;gap:12px;min-width:0}
+#modalBody .accordDialog p{margin:0;font:14px/1.43 "Segoe UI",sans-serif}
+.accordBalance{
+ display:grid;gap:7px;min-width:0;padding:14px;border:1px solid #54779266;border-radius:10px;
+ background:radial-gradient(ellipse at 2% 5%,color-mix(in srgb,var(--us) 11%,transparent),transparent 65%),
+ radial-gradient(ellipse at 98% 5%,color-mix(in srgb,var(--them) 11%,transparent),transparent 65%),#0a1422;
+}
+.accordSides,.accordRatio,.accordRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.accordSides span{max-width:49%;overflow-wrap:anywhere;font-weight:600;line-height:1.28}
+.accordSides span:first-child,.accordRatio strong:first-child{color:var(--us)}
+.accordSides span:last-child,.accordRatio strong:last-child{color:var(--them);text-align:right}
+.accordTrack{position:relative;background:var(--them);height:6px;border-radius:6px;margin:12px 0 5px}
+.accordTrack i{position:absolute;inset:0 auto 0 0;background:var(--us);width:var(--ratio);border-radius:6px 0 0 6px;animation:accordShift .65s ease-out both}
+.accordTrack b{position:absolute;inset:-7px auto -7px var(--low);width:var(--width);border:1px solid #e8f7ffba;border-radius:5px;background:#d8f6ff1a}
+.accordTrack em{position:absolute;width:3px;top:-5px;height:16px;left:var(--ratio);transform:translateX(-50%);border-radius:2px;background:#fff;box-shadow:0 0 10px 1px #e5f7ffbd;animation:accordMarker .65s ease-out both}
+@keyframes accordMarker{from{left:var(--old)}to{left:var(--ratio)}}
+@keyframes accordShift{from{width:var(--old)}to{width:var(--ratio)}}
+.accordRatio strong{font:600 23px/1.1 "Segoe UI",sans-serif}
+.accordRatio small{text-align:center}
+.accordRow{color:#c6d8ed;flex-wrap:wrap;gap:3px 8px}
+.accordRow b{color:#eff7ff}
+.accordRow span{font-variant-numeric:tabular-nums}
+#modalBody p.accordTerms{border-left:2px solid #ffcf82;padding:4px 10px;background:#ffe3880a;color:#ffdfaf}
+.accordCheck{display:grid;gap:7px;border-top:1px solid #80b7dc30;padding-top:12px}
+.accordTests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.accordTests .minor{margin:0;padding:10px 4px;line-height:1.2;font-size:14px;min-height:44px}
+#modalBody .accordTests .minor:disabled{opacity:1;color:#85e7bf;border-color:#70ddb764}
+#dossier #join{color:#91f0d7;background:#74ebc912;border-color:#65d3bb6e}
+#dossier #join:hover{background:#74ebc921}
+#dossier #absorb{color:#ffb397}
+#modalBody .accordResult{padding:7px 10px;border-radius:6px;background:#93ffcf12}
+#modalBody .accordResult.pass,#modalBody .accordReady{color:#97f4d0}
+#modalBody .accordResult.miss{color:#ffac9f;background:#ff755d11}
+#modalBody #accordSign{font-size:15px;line-height:1.25;min-height:45px;padding:8px}
+@media(max-width:470px),(max-height:730px){
+ #options:has(.accordDialog){padding:14px}
+ #modalBody .accordDialog{gap:9px}
+ #modalBody .accordDialog p,.accordRow,.accordSides,.accordTests .minor{font-size:13px}
+ .accordTests .minor{font-size:12px}
+ .accordTests{gap:4px}
+ .accordBalance{padding:10px}
+ .accordRatio strong{font-size:18px}
+ #modalBody #accordSign{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.accordTrack i,.accordTrack em{animation:none}}
